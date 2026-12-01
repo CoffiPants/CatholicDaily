@@ -1,0 +1,414 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11DCC0E92D76412D1610E379 /* Scripture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359D027AD86D25769B723BDA /* Scripture.swift */; };
+		22505B33C95F0E0352AC6651 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */; };
+		23A7831941887F31CBBC8E3D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3B0B5ADAD438B46689E451 /* SettingsView.swift */; };
+		404E052DB66E4C11B8D03881 /* CalendarCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */; };
+		43914D811CDD7FB939F9EA95 /* TodayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */; };
+		4E7F0C3CED6E38CF026A12E7 /* Highlights.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BB133F0CEC0D110D064B89 /* Highlights.swift */; };
+		51F3CB33EFE2B74C78D5FDD7 /* BibleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230A5221AF463E6946857675 /* BibleView.swift */; };
+		5681C975C1DB166C0EF43F98 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EA2D820863C62D4A0AF5875 /* Store.swift */; };
+		673B66B28BD400684F2BD78C /* Books.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F3AB2F55277317D13B9829 /* Books.swift */; };
+		6762046326511AEF8368CC7D /* Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11AE0BDA67585431DDDDB31 /* Reader.swift */; };
+		85286F22DE7DC72BBEC2447B /* Seed in Resources */ = {isa = PBXBuildFile; fileRef = C12302F8C2054F0F59DB456B /* Seed */; };
+		9C5752AA380C7ACAD563CB9E /* Scripture in Resources */ = {isa = PBXBuildFile; fileRef = 32031EE6A01DA0D1442F27EE /* Scripture */; };
+		A18034DF7C4CF35C5A470CA4 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51016BE5CA4F1D5E394DEE3A /* Localization.swift */; };
+		B8F322B9C7180F0BF07077DC /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF01506CF85A977413EF2 /* SavedView.swift */; };
+		BC6B4E02D055217E23572E8B /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52106558B0D01F7899FFF7C /* TodayView.swift */; };
+		E73A5C067C8BF9702AC4376E /* CatholicDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F030B56D3F6A2DD4FA93C5 /* CatholicDailyApp.swift */; };
+		EFD000A4BC58162A6811B942 /* LiturgicalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDE728494465E9F4A27A46A /* LiturgicalService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		053A177FC59114FBB6066223 /* CatholicDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CatholicDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		230A5221AF463E6946857675 /* BibleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleView.swift; sourceTree = "<group>"; };
+		2EA2D820863C62D4A0AF5875 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayModel.swift; sourceTree = "<group>"; };
+		32031EE6A01DA0D1442F27EE /* Scripture */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Scripture; path = CatholicDaily/Resources/Scripture; sourceTree = SOURCE_ROOT; };
+		359D027AD86D25769B723BDA /* Scripture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scripture.swift; sourceTree = "<group>"; };
+		4C3B0B5ADAD438B46689E451 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		51016BE5CA4F1D5E394DEE3A /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCache.swift; sourceTree = "<group>"; };
+		B52106558B0D01F7899FFF7C /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		C0F3AB2F55277317D13B9829 /* Books.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Books.swift; sourceTree = "<group>"; };
+		C12302F8C2054F0F59DB456B /* Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Seed; path = CatholicDaily/Resources/Seed; sourceTree = SOURCE_ROOT; };
+		D11AE0BDA67585431DDDDB31 /* Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reader.swift; sourceTree = "<group>"; };
+		DE2FF01506CF85A977413EF2 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
+		E8BB133F0CEC0D110D064B89 /* Highlights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Highlights.swift; sourceTree = "<group>"; };
+		F8F030B56D3F6A2DD4FA93C5 /* CatholicDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatholicDailyApp.swift; sourceTree = "<group>"; };
+		FEDE728494465E9F4A27A46A /* LiturgicalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgicalService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		11C58B034B4A86DB1942A236 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				230A5221AF463E6946857675 /* BibleView.swift */,
+				D11AE0BDA67585431DDDDB31 /* Reader.swift */,
+				DE2FF01506CF85A977413EF2 /* SavedView.swift */,
+				4C3B0B5ADAD438B46689E451 /* SettingsView.swift */,
+				B52106558B0D01F7899FFF7C /* TodayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		12A61F5004E93A0777CDB265 = {
+			isa = PBXGroup;
+			children = (
+				7B42E644C3F7E7A1152EA56D /* CatholicDaily */,
+				38BE67BA9472CD574A46164D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		38BE67BA9472CD574A46164D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				053A177FC59114FBB6066223 /* CatholicDaily.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		469B2CBE8A100448FB6BD337 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */,
+				32031EE6A01DA0D1442F27EE /* Scripture */,
+				C12302F8C2054F0F59DB456B /* Seed */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		4C4C13C2EFAD18F537843988 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */,
+				E8BB133F0CEC0D110D064B89 /* Highlights.swift */,
+				FEDE728494465E9F4A27A46A /* LiturgicalService.swift */,
+				51016BE5CA4F1D5E394DEE3A /* Localization.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		7B42E644C3F7E7A1152EA56D /* CatholicDaily */ = {
+			isa = PBXGroup;
+			children = (
+				BFC79FF68C058F2A580E5AC7 /* App */,
+				DD797016AF685A5B71A30046 /* Models */,
+				469B2CBE8A100448FB6BD337 /* Resources */,
+				4C4C13C2EFAD18F537843988 /* Services */,
+				11C58B034B4A86DB1942A236 /* Views */,
+			);
+			path = CatholicDaily;
+			sourceTree = "<group>";
+		};
+		BFC79FF68C058F2A580E5AC7 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F8F030B56D3F6A2DD4FA93C5 /* CatholicDailyApp.swift */,
+				30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DD797016AF685A5B71A30046 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				C0F3AB2F55277317D13B9829 /* Books.swift */,
+				359D027AD86D25769B723BDA /* Scripture.swift */,
+				2EA2D820863C62D4A0AF5875 /* Store.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5F62B99E693C2BB1AF0FD7F5 /* CatholicDaily */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AE98379C76A9AC0143E68AA1 /* Build configuration list for PBXNativeTarget "CatholicDaily" */;
+			buildPhases = (
+				634A7CCCD596E4DC6A2DC9C4 /* Sources */,
+				6F5E0EC6B0A6615C24521ECC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CatholicDaily;
+			packageProductDependencies = (
+			);
+			productName = CatholicDaily;
+			productReference = 053A177FC59114FBB6066223 /* CatholicDaily.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2D31AC18EAB5956EF7F0D410 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5F62B99E693C2BB1AF0FD7F5 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5B07AA5A5EFE7A168694DF1E /* Build configuration list for PBXProject "CatholicDaily" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 12A61F5004E93A0777CDB265;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 38BE67BA9472CD574A46164D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5F62B99E693C2BB1AF0FD7F5 /* CatholicDaily */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6F5E0EC6B0A6615C24521ECC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22505B33C95F0E0352AC6651 /* Assets.xcassets in Resources */,
+				9C5752AA380C7ACAD563CB9E /* Scripture in Resources */,
+				85286F22DE7DC72BBEC2447B /* Seed in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		634A7CCCD596E4DC6A2DC9C4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				51F3CB33EFE2B74C78D5FDD7 /* BibleView.swift in Sources */,
+				673B66B28BD400684F2BD78C /* Books.swift in Sources */,
+				404E052DB66E4C11B8D03881 /* CalendarCache.swift in Sources */,
+				E73A5C067C8BF9702AC4376E /* CatholicDailyApp.swift in Sources */,
+				4E7F0C3CED6E38CF026A12E7 /* Highlights.swift in Sources */,
+				EFD000A4BC58162A6811B942 /* LiturgicalService.swift in Sources */,
+				A18034DF7C4CF35C5A470CA4 /* Localization.swift in Sources */,
+				6762046326511AEF8368CC7D /* Reader.swift in Sources */,
+				B8F322B9C7180F0BF07077DC /* SavedView.swift in Sources */,
+				11DCC0E92D76412D1610E379 /* Scripture.swift in Sources */,
+				23A7831941887F31CBBC8E3D /* SettingsView.swift in Sources */,
+				5681C975C1DB166C0EF43F98 /* Store.swift in Sources */,
+				43914D811CDD7FB939F9EA95 /* TodayModel.swift in Sources */,
+				BC6B4E02D055217E23572E8B /* TodayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3B9EAFF7EA6BB23E701F99B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_ASSET_PATHS = "";
+				INFOPLIST_FILE = CatholicDaily/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomstoll.CatholicDaily;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		665CFA818CC3C1C9B2FF70B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BA524A1C21FAA8AABD7A4042 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FE48957F940B740C4878F0B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_ASSET_PATHS = "";
+				INFOPLIST_FILE = CatholicDaily/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomstoll.CatholicDaily;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5B07AA5A5EFE7A168694DF1E /* Build configuration list for PBXProject "CatholicDaily" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				665CFA818CC3C1C9B2FF70B2 /* Debug */,
+				BA524A1C21FAA8AABD7A4042 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AE98379C76A9AC0143E68AA1 /* Build configuration list for PBXNativeTarget "CatholicDaily" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B9EAFF7EA6BB23E701F99B2 /* Debug */,
+				FE48957F940B740C4878F0B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 2D31AC18EAB5956EF7F0D410 /* Project object */;
+}
