@@ -14,7 +14,6 @@ struct Strings {
     }
 
     // Tabs
-    var today: String { t("Today", "Dziś", "Сьогодні") }
     var bible: String { t("Bible", "Biblia", "Біблія") }
     var saved: String { t("Saved", "Zapisane", "Збережене") }
     var settings: String { t("Settings", "Ustawienia", "Налаштування") }

@@ -132,6 +132,23 @@ struct SavedView: View {
     }
 }
 
+/// Saved is no longer a tab; it opens from the bookmark button.
+struct SavedSheet: View {
+    @Environment(LanguageStore.self) private var languageStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            SavedView()
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(languageStore.strings.done) { dismiss() }
+                    }
+                }
+        }
+    }
+}
+
 extension Array {
     subscript(safe index: Int) -> Element? {
         indices.contains(index) ? self[index] : nil

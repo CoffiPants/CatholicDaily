@@ -37,7 +37,7 @@ final class Highlight {
     }
 }
 
-/// Cached liturgical day, so the Today tab works without a network.
+/// Cached liturgical day, so the Gospel and Readings tabs work without a network.
 @Model
 final class LiturgicalDay {
     @Attribute(.unique) var dayKey: String

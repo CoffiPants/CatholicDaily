@@ -5,12 +5,16 @@ import SwiftData
 struct CatholicDailyApp: App {
     @State private var languageStore = LanguageStore.shared
     @State private var library = ScriptureLibrary()
+    @State private var router = AppRouter()
+    @State private var todayModel = TodayModel()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(languageStore)
                 .environment(library)
+                .environment(router)
+                .environment(todayModel)
                 .task { library.warmUp() }
         }
         .modelContainer(AppStore.container)
@@ -39,25 +43,42 @@ enum AppStore {
 
 struct RootView: View {
     @Environment(LanguageStore.self) private var languageStore
+    @Environment(AppRouter.self) private var router
+    @Environment(TodayModel.self) private var todayModel
+    @Environment(\.modelContext) private var context
+
+    @State private var attached = false
 
     var body: some View {
-        TabView {
+        @Bindable var router = router
+
+        TabView(selection: $router.tab) {
             NavigationStack {
-                TodayView()
+                GospelView()
             }
-            .tabItem { Label(languageStore.strings.today, systemImage: "sun.max") }
+            .tag(AppRouter.Tab.gospel)
+            .tabItem { Label(languageStore.strings.gospel, systemImage: "book.pages") }
 
             NavigationStack {
                 BibleView()
             }
+            .tag(AppRouter.Tab.bible)
             .tabItem { Label(languageStore.strings.bible, systemImage: "book.closed") }
 
             NavigationStack {
-                SavedView()
+                ReadingsView()
             }
-            .tabItem { Label(languageStore.strings.saved, systemImage: "bookmark") }
+            .tag(AppRouter.Tab.readings)
+            .tabItem { Label(languageStore.strings.readings, systemImage: "doc.text") }
         }
         .tint(.primary)
+        .task {
+            if !attached {
+                todayModel.attach(context)
+                attached = true
+            }
+            await todayModel.load()
+        }
     }
 }
 

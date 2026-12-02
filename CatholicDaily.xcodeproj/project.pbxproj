@@ -10,19 +10,22 @@
 		11DCC0E92D76412D1610E379 /* Scripture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359D027AD86D25769B723BDA /* Scripture.swift */; };
 		22505B33C95F0E0352AC6651 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */; };
 		23A7831941887F31CBBC8E3D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3B0B5ADAD438B46689E451 /* SettingsView.swift */; };
+		248E5CE117B0A84E31A028EF /* GospelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89AE6E7A16CB490B94DB02AB /* GospelView.swift */; };
 		2F5429824FE4A9650F2D1D89 /* CatholicDailyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF747A3531F7018E1C432A4 /* CatholicDailyUITests.swift */; };
 		404E052DB66E4C11B8D03881 /* CalendarCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */; };
 		43914D811CDD7FB939F9EA95 /* TodayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */; };
+		47102DD844502D95566CC028 /* ReadingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E96719224460D48A0CDC23A /* ReadingsView.swift */; };
 		4E7F0C3CED6E38CF026A12E7 /* Highlights.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BB133F0CEC0D110D064B89 /* Highlights.swift */; };
 		51F3CB33EFE2B74C78D5FDD7 /* BibleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 230A5221AF463E6946857675 /* BibleView.swift */; };
 		5681C975C1DB166C0EF43F98 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EA2D820863C62D4A0AF5875 /* Store.swift */; };
 		673B66B28BD400684F2BD78C /* Books.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F3AB2F55277317D13B9829 /* Books.swift */; };
 		6762046326511AEF8368CC7D /* Reader.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11AE0BDA67585431DDDDB31 /* Reader.swift */; };
+		79599E596314CFBDFBDC7CA9 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8586B1D7F673343DD66F7526 /* AppRouter.swift */; };
 		85286F22DE7DC72BBEC2447B /* Seed in Resources */ = {isa = PBXBuildFile; fileRef = C12302F8C2054F0F59DB456B /* Seed */; };
 		9C5752AA380C7ACAD563CB9E /* Scripture in Resources */ = {isa = PBXBuildFile; fileRef = 32031EE6A01DA0D1442F27EE /* Scripture */; };
 		A18034DF7C4CF35C5A470CA4 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51016BE5CA4F1D5E394DEE3A /* Localization.swift */; };
 		B8F322B9C7180F0BF07077DC /* SavedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE2FF01506CF85A977413EF2 /* SavedView.swift */; };
-		BC6B4E02D055217E23572E8B /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52106558B0D01F7899FFF7C /* TodayView.swift */; };
+		DA70D9116800BC0EE129D423 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = B144C4D465E7279F4D9FF23E /* Components.swift */; };
 		E73A5C067C8BF9702AC4376E /* CatholicDailyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F030B56D3F6A2DD4FA93C5 /* CatholicDailyApp.swift */; };
 		EFD000A4BC58162A6811B942 /* LiturgicalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDE728494465E9F4A27A46A /* LiturgicalService.swift */; };
 /* End PBXBuildFile section */
@@ -44,12 +47,15 @@
 		30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayModel.swift; sourceTree = "<group>"; };
 		32031EE6A01DA0D1442F27EE /* Scripture */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Scripture; path = CatholicDaily/Resources/Scripture; sourceTree = SOURCE_ROOT; };
 		359D027AD86D25769B723BDA /* Scripture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scripture.swift; sourceTree = "<group>"; };
+		3E96719224460D48A0CDC23A /* ReadingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingsView.swift; sourceTree = "<group>"; };
 		4C3B0B5ADAD438B46689E451 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		51016BE5CA4F1D5E394DEE3A /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		7EF747A3531F7018E1C432A4 /* CatholicDailyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatholicDailyUITests.swift; sourceTree = "<group>"; };
+		8586B1D7F673343DD66F7526 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		89AE6E7A16CB490B94DB02AB /* GospelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GospelView.swift; sourceTree = "<group>"; };
 		A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCache.swift; sourceTree = "<group>"; };
-		B52106558B0D01F7899FFF7C /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		B144C4D465E7279F4D9FF23E /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		C0F3AB2F55277317D13B9829 /* Books.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Books.swift; sourceTree = "<group>"; };
 		C12302F8C2054F0F59DB456B /* Seed */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Seed; path = CatholicDaily/Resources/Seed; sourceTree = SOURCE_ROOT; };
 		D11AE0BDA67585431DDDDB31 /* Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reader.swift; sourceTree = "<group>"; };
@@ -65,10 +71,12 @@
 			isa = PBXGroup;
 			children = (
 				230A5221AF463E6946857675 /* BibleView.swift */,
+				B144C4D465E7279F4D9FF23E /* Components.swift */,
+				89AE6E7A16CB490B94DB02AB /* GospelView.swift */,
 				D11AE0BDA67585431DDDDB31 /* Reader.swift */,
+				3E96719224460D48A0CDC23A /* ReadingsView.swift */,
 				DE2FF01506CF85A977413EF2 /* SavedView.swift */,
 				4C3B0B5ADAD438B46689E451 /* SettingsView.swift */,
-				B52106558B0D01F7899FFF7C /* TodayView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -135,6 +143,7 @@
 		BFC79FF68C058F2A580E5AC7 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				8586B1D7F673343DD66F7526 /* AppRouter.swift */,
 				F8F030B56D3F6A2DD4FA93C5 /* CatholicDailyApp.swift */,
 				30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */,
 			);
@@ -246,20 +255,23 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				79599E596314CFBDFBDC7CA9 /* AppRouter.swift in Sources */,
 				51F3CB33EFE2B74C78D5FDD7 /* BibleView.swift in Sources */,
 				673B66B28BD400684F2BD78C /* Books.swift in Sources */,
 				404E052DB66E4C11B8D03881 /* CalendarCache.swift in Sources */,
 				E73A5C067C8BF9702AC4376E /* CatholicDailyApp.swift in Sources */,
+				DA70D9116800BC0EE129D423 /* Components.swift in Sources */,
+				248E5CE117B0A84E31A028EF /* GospelView.swift in Sources */,
 				4E7F0C3CED6E38CF026A12E7 /* Highlights.swift in Sources */,
 				EFD000A4BC58162A6811B942 /* LiturgicalService.swift in Sources */,
 				A18034DF7C4CF35C5A470CA4 /* Localization.swift in Sources */,
 				6762046326511AEF8368CC7D /* Reader.swift in Sources */,
+				47102DD844502D95566CC028 /* ReadingsView.swift in Sources */,
 				B8F322B9C7180F0BF07077DC /* SavedView.swift in Sources */,
 				11DCC0E92D76412D1610E379 /* Scripture.swift in Sources */,
 				23A7831941887F31CBBC8E3D /* SettingsView.swift in Sources */,
 				5681C975C1DB166C0EF43F98 /* Store.swift in Sources */,
 				43914D811CDD7FB939F9EA95 /* TodayModel.swift in Sources */,
-				BC6B4E02D055217E23572E8B /* TodayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -13,37 +13,49 @@ final class CatholicDailyUITests: XCTestCase {
         app.launch()
     }
 
-    func testA_ReadingHighlightAndSaved() throws {
-        XCTAssertTrue(app.staticTexts["Readings"].waitForExistence(timeout: 20), "Today tab shows readings")
-        attach("01-today")
-
-        app.staticTexts["First reading"].firstMatch.tap()
+    func testA_GospelOpensOnLaunch() throws {
         XCTAssertTrue(
-            app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH 'Isaias'")).firstMatch.waitForExistence(timeout: 10),
-            "Reading detail shows the localized reference"
+            app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20),
+            "The Gospel is already open on launch"
         )
-        XCTAssertTrue(app.staticTexts["Douay-Rheims"].exists, "Reading detail names the edition")
-        attach("02-reading")
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'he came nigh the sea of Galilee'")).firstMatch.exists,
+            "Gospel verses render without a tap"
+        )
+        attach("01-gospel")
 
-        let verse = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Lo, this is our God'")).firstMatch
-        XCTAssertTrue(verse.waitForExistence(timeout: 5), "Passage verses render")
+        // Highlight a verse, then check it in Saved.
+        let verse = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'he came nigh the sea of Galilee'")).firstMatch
         verse.tap()
-        attach("03-highlight")
+        attach("02-gospel-highlight")
 
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.tabBars.buttons["Saved"].tap()
-        XCTAssertTrue(app.staticTexts["Highlights"].waitForExistence(timeout: 10), "Saved tab shows highlights")
-        XCTAssertTrue(app.staticTexts["Isaias 25:9"].exists, "Highlight is listed")
-        attach("04-saved")
+        app.buttons["Saved"].tap()
+        XCTAssertTrue(app.staticTexts["Highlights"].waitForExistence(timeout: 10), "Saved sheet opens")
+        XCTAssertTrue(app.staticTexts["Matthew 15:29"].exists, "Highlight is listed")
+        attach("03-saved")
+        app.buttons["Done"].tap()
 
         // The highlight must survive a relaunch.
         app.terminate()
         app.launch()
-        app.tabBars.buttons["Saved"].tap()
-        XCTAssertTrue(app.staticTexts["Isaias 25:9"].waitForExistence(timeout: 15), "Highlight persists after relaunch")
+        app.buttons["Saved"].tap()
+        XCTAssertTrue(app.staticTexts["Matthew 15:29"].waitForExistence(timeout: 15), "Highlight persists after relaunch")
     }
 
-    func testB_BibleAndChapterReader() throws {
+    func testB_ReadingsTab() throws {
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20))
+        app.tabBars.buttons["Readings"].tap()
+
+        XCTAssertTrue(app.staticTexts["First reading"].waitForExistence(timeout: 10), "Readings tab lists the readings")
+        XCTAssertTrue(app.staticTexts["Responsorial psalm"].exists)
+        attach("04-readings")
+
+        // The Gospel row returns to the Gospel tab.
+        app.staticTexts["Gospel"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 10), "Gospel row jumps to the Gospel tab")
+    }
+
+    func testC_BibleAndChapterReader() throws {
         app.tabBars.buttons["Bible"].tap()
         XCTAssertTrue(app.staticTexts["Old Testament"].waitForExistence(timeout: 10), "Bible tab lists the testaments")
         attach("05-bible")
@@ -61,8 +73,8 @@ final class CatholicDailyUITests: XCTestCase {
         attach("07-reader")
     }
 
-    func testC_LanguageSwitch() throws {
-        XCTAssertTrue(app.staticTexts["Readings"].waitForExistence(timeout: 20))
+    func testD_LanguageSwitch() throws {
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20))
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.staticTexts["Language"].waitForExistence(timeout: 5), "Settings sheet opens")
         attach("08-settings")
@@ -70,16 +82,15 @@ final class CatholicDailyUITests: XCTestCase {
         app.buttons.containing(.staticText, identifier: "Polski").firstMatch.tap()
         app.buttons["Gotowe"].tap()
 
-        XCTAssertTrue(app.staticTexts["Czytania"].waitForExistence(timeout: 15), "Today tab switches to Polish")
-        XCTAssertTrue(app.staticTexts["Środa I tygodnia Adwentu"].exists, "Celebration is translated")
+        XCTAssertTrue(app.staticTexts["Mateusza 15:29–37"].waitForExistence(timeout: 15), "Gospel heading switches to Polish")
         attach("09-polish")
 
-        app.tabBars.buttons["Biblia"].tap()
-        XCTAssertTrue(app.staticTexts["Stary Testament"].waitForExistence(timeout: 10), "Bible tab switches to Polish")
-        attach("10-polish-bible")
+        app.tabBars.buttons["Czytania"].tap()
+        XCTAssertTrue(app.staticTexts["Czytanie I"].waitForExistence(timeout: 10), "Readings tab switches to Polish")
+        attach("10-polish-readings")
     }
 
-    func testD_DeuterocanonicalFallsBack() throws {
+    func testE_DeuterocanonicalFallsBack() throws {
         app.terminate()
         app.launchArguments = ["-appLanguage", "pl"]
         app.launch()

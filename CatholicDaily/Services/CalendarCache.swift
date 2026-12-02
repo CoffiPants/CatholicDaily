@@ -42,8 +42,8 @@ enum CalendarCache {
     }
 }
 
-/// The app ships one liturgical year of calendar data, so the Today tab has
-/// something to show before the first successful download.
+/// The app ships one liturgical year of calendar data, so the Gospel and
+/// Readings tabs have something to show before the first successful download.
 enum SeedLoader {
     @MainActor
     static func importIfNeeded(into context: ModelContext) {

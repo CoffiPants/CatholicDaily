@@ -8,19 +8,21 @@ A small, native iOS 17+ SwiftUI app for daily Catholic reading. Offline Bible, c
 open CatholicDaily.xcodeproj
 ```
 
-| Today | Reader | Polish |
+| Gospel | Readings | Polish |
 | --- | --- | --- |
-| ![Today](Screenshots/today.png) | ![Reader](Screenshots/reader.png) | ![Polish](Screenshots/polish.png) |
+| ![Gospel](Screenshots/gospel.png) | ![Readings](Screenshots/readings.png) | ![Polish](Screenshots/polish.png) |
 
 Select an iOS 17+ simulator or device and run. The project is generated, so after editing `project.yml` run `xcodegen generate` (Homebrew: `brew install xcodegen`). The generated `CatholicDaily.xcodeproj` is checked in.
 
 ## What it does
 
-**Today** shows the liturgical day: season, colour, celebration, and the Mass readings. On first launch it reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen.
+The app opens on **Gospel**, with today's Gospel already rendered. The date, liturgical season, colour, and celebration sit above the text. On first launch the app reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen.
+
+**Readings** lists the first reading, psalm, second reading, acclamation, and Gospel for the day. The Gospel row returns to the Gospel tab; the others push a reading screen with a link to the full chapter.
 
 **Bible** lists the 73-book Catholic canon, opens a chapter, and lets you tap a verse to highlight it. Highlights and notes are stored in SwiftData.
 
-**Saved** shows the reading streak and every highlight.
+**Saved** opens from the bookmark button in the toolbar on either tab. It shows the reading streak and every highlight.
 
 **Settings** switches between English, Polish, and Ukrainian, sets the reader size, and clears the calendar cache.
 
@@ -28,10 +30,10 @@ Select an iOS 17+ simulator or device and run. The project is generated, so afte
 
 ```
 CatholicDaily/
-  App/        App entry point, SwiftData container, Today model
+  App/        App entry point, tab router, SwiftData container, Today model
   Models/     Canon table, scripture loader, SwiftData models
   Services/   Calendar client, reference parser, localization, highlights
-  Views/      Today, Bible, reader, saved, settings
+  Views/      Gospel, readings, Bible, reader, saved, settings
   Resources/  Scripture JSON, seeded calendar, assets
 Scripts/      Data build scripts and the test harness
 Tests/        Model-layer checks
@@ -57,7 +59,7 @@ The API has no Polish or Ukrainian lectionary, so reading references are localiz
 
 ### Seed calendar
 
-`Resources/Seed/calendar.json` is a snapshot of the current liturgical year, so the Today tab works before the first download. Regenerate it with:
+`Resources/Seed/calendar.json` is a snapshot of the current liturgical year, so the Gospel and Readings tabs work before the first download. Regenerate it with:
 
 ```sh
 python3 Scripts/build_seed.py
@@ -77,7 +79,7 @@ The SwiftUI views and the SwiftData container need a simulator, so they are cove
 ./Scripts/run_ui_tests.sh
 ```
 
-The script boots a simulator named `CatholicDaily` (override with `DEVICE_NAME`), removes the app so each run starts clean, and drives the real UI: open a reading, highlight a verse, relaunch to check the highlight persisted, browse Genesis, switch to Polish, and open a deuterocanonical book to confirm the fallback edition is named. Screenshots from each step land in the result bundle at `.build/result.xcresult`.
+The script boots a simulator named `CatholicDaily` (override with `DEVICE_NAME`), removes the app so each run starts clean, and drives the real UI: confirm the Gospel is open on launch, highlight a verse, check it in Saved, relaunch to confirm it persisted, visit the Readings tab, browse Genesis, switch to Polish, and open a deuterocanonical book to confirm the fallback edition is named. Screenshots from each step land in the result bundle at `.build/result.xcresult`.
 
 ## Data notes
 

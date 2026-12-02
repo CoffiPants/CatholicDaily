@@ -1,38 +1,85 @@
 import SwiftUI
 import SwiftData
 
-struct ReadingDetailView: View {
+/// Renders a passage with verse numbers and tap-to-highlight. Shared by the
+/// Gospel tab and the reading detail screen.
+struct PassageBody: View {
     let reference: ReadingReference
-    let kind: ReadingKind
+    var showsEdition = true
 
     @Environment(LanguageStore.self) private var languageStore
     @Environment(ScriptureLibrary.self) private var library
     @Environment(\.modelContext) private var context
     @AppStorage("readerTextSize") private var textSize: Double = 19
 
-    @State private var highlighter = VerseHighlighter()
     @State private var verses: [(Int, String)] = []
     @State private var editionTitle: String?
-    @State private var fallbackLanguage: AppLanguage?
+    @State private var loaded = false
+    @State private var highlighter = VerseHighlighter()
 
     private var strings: Strings { languageStore.strings }
-    private var book: BookInfo? { reference.book }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if verses.isEmpty {
+                if loaded {
+                    Text(strings.textUnavailable)
+                        .font(.system(.body, design: .serif))
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                LazyVStack(alignment: .leading, spacing: 2) {
+                    ForEach(verses, id: \.0) { number, text in
+                        VerseView(number: number, text: text, size: textSize, highlighter: highlighter)
+                    }
+                }
+                if showsEdition, let editionTitle {
+                    Text(editionTitle)
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .padding(.top, 2)
+                }
+            }
+        }
+        .task(id: "\(languageStore.language.rawValue)-\(reference.raw)") {
+            await load()
+        }
+    }
+
+    private func load() async {
+        guard let book = reference.book else {
+            loaded = true
+            return
+        }
+        await library.loadAndWait(languageStore.language)
+        let result = library.verses(
+            book: book.id,
+            chapter: reference.targetChapter,
+            ranges: reference.ranges,
+            language: languageStore.language
+        )
+        verses = result?.verses ?? []
+        editionTitle = result?.content.editionTitle
+        highlighter.load(bookID: book.id, chapter: reference.targetChapter, context: context)
+        Journal.markReadToday(in: context)
+        loaded = true
+    }
+}
+
+struct ReadingDetailView: View {
+    let reference: ReadingReference
+    let kind: ReadingKind
+
+    @Environment(LanguageStore.self) private var languageStore
+    @AppStorage("readerTextSize") private var textSize: Double = 19
+
+    private var strings: Strings { languageStore.strings }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 heading
-                if verses.isEmpty {
-                    Text(strings.textUnavailable)
-                        .font(.system(.body, design: .serif))
-                        .foregroundStyle(.secondary)
-                } else {
-                    LazyVStack(alignment: .leading, spacing: 2) {
-                        ForEach(verses, id: \.0) { number, text in
-                            VerseView(number: number, text: text, size: textSize, highlighter: highlighter)
-                        }
-                    }
-                }
+                PassageBody(reference: reference)
                 if reference.isPsalm {
                     Text(strings.vulgateNote)
                         .font(.caption2)
@@ -49,7 +96,7 @@ struct ReadingDetailView: View {
         .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                if let book {
+                if let book = reference.book {
                     NavigationLink {
                         ChapterReaderView(bookID: book.id, chapter: reference.targetChapter, focusVerse: reference.ranges.first?.lowerBound)
                     } label: {
@@ -59,7 +106,6 @@ struct ReadingDetailView: View {
                 }
             }
         }
-        .task(id: languageStore.language) { await load() }
     }
 
     private var heading: some View {
@@ -68,29 +114,8 @@ struct ReadingDetailView: View {
             Text(reference.display(languageStore.language))
                 .font(.system(size: 26, weight: .regular, design: .serif))
                 .fixedSize(horizontal: false, vertical: true)
-            if let editionTitle {
-                Text(editionTitle)
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-            }
         }
         .padding(.bottom, 2)
-    }
-
-    private func load() async {
-        guard let book else { return }
-        await library.loadAndWait(languageStore.language)
-        let result = library.verses(
-            book: book.id,
-            chapter: reference.targetChapter,
-            ranges: reference.ranges,
-            language: languageStore.language
-        )
-        verses = result?.verses ?? []
-        editionTitle = result?.content.editionTitle
-        fallbackLanguage = result?.content.language
-        highlighter.load(bookID: book.id, chapter: reference.targetChapter, context: context)
-        Journal.markReadToday(in: context)
     }
 }
 
