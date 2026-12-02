@@ -10,6 +10,7 @@
 		11DCC0E92D76412D1610E379 /* Scripture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 359D027AD86D25769B723BDA /* Scripture.swift */; };
 		22505B33C95F0E0352AC6651 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */; };
 		23A7831941887F31CBBC8E3D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3B0B5ADAD438B46689E451 /* SettingsView.swift */; };
+		2F5429824FE4A9650F2D1D89 /* CatholicDailyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF747A3531F7018E1C432A4 /* CatholicDailyUITests.swift */; };
 		404E052DB66E4C11B8D03881 /* CalendarCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */; };
 		43914D811CDD7FB939F9EA95 /* TodayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C12D3903DEBE763C3EE4E0 /* TodayModel.swift */; };
 		4E7F0C3CED6E38CF026A12E7 /* Highlights.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BB133F0CEC0D110D064B89 /* Highlights.swift */; };
@@ -26,6 +27,16 @@
 		EFD000A4BC58162A6811B942 /* LiturgicalService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEDE728494465E9F4A27A46A /* LiturgicalService.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		347922E588FC7589B7814D13 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2D31AC18EAB5956EF7F0D410 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5F62B99E693C2BB1AF0FD7F5;
+			remoteInfo = CatholicDaily;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		053A177FC59114FBB6066223 /* CatholicDaily.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CatholicDaily.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		230A5221AF463E6946857675 /* BibleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BibleView.swift; sourceTree = "<group>"; };
@@ -36,6 +47,7 @@
 		4C3B0B5ADAD438B46689E451 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		4C6F99E03E215CA8DDBD8F5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		51016BE5CA4F1D5E394DEE3A /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		7EF747A3531F7018E1C432A4 /* CatholicDailyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatholicDailyUITests.swift; sourceTree = "<group>"; };
 		A13AC4B98FF48BE9C16EF735 /* CalendarCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCache.swift; sourceTree = "<group>"; };
 		B52106558B0D01F7899FFF7C /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		C0F3AB2F55277317D13B9829 /* Books.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Books.swift; sourceTree = "<group>"; };
@@ -43,6 +55,7 @@
 		D11AE0BDA67585431DDDDB31 /* Reader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reader.swift; sourceTree = "<group>"; };
 		DE2FF01506CF85A977413EF2 /* SavedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedView.swift; sourceTree = "<group>"; };
 		E8BB133F0CEC0D110D064B89 /* Highlights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Highlights.swift; sourceTree = "<group>"; };
+		F535B29EDFA2C4BCDDD6B54E /* CatholicDailyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CatholicDailyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F8F030B56D3F6A2DD4FA93C5 /* CatholicDailyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatholicDailyApp.swift; sourceTree = "<group>"; };
 		FEDE728494465E9F4A27A46A /* LiturgicalService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgicalService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -64,6 +77,7 @@
 			isa = PBXGroup;
 			children = (
 				7B42E644C3F7E7A1152EA56D /* CatholicDaily */,
+				78259664502FD99FD55B69C9 /* CatholicDailyUITests */,
 				38BE67BA9472CD574A46164D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -72,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				053A177FC59114FBB6066223 /* CatholicDaily.app */,
+				F535B29EDFA2C4BCDDD6B54E /* CatholicDailyUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +110,14 @@
 				51016BE5CA4F1D5E394DEE3A /* Localization.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		78259664502FD99FD55B69C9 /* CatholicDailyUITests */ = {
+			isa = PBXGroup;
+			children = (
+				7EF747A3531F7018E1C432A4 /* CatholicDailyUITests.swift */,
+			);
+			path = CatholicDailyUITests;
 			sourceTree = "<group>";
 		};
 		7B42E644C3F7E7A1152EA56D /* CatholicDaily */ = {
@@ -131,6 +154,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		2AD40E58BE301FEF76DD18BF /* CatholicDailyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FE26AF75D0A9F90DE31604CD /* Build configuration list for PBXNativeTarget "CatholicDailyUITests" */;
+			buildPhases = (
+				9579390BAC4ED986D24D7562 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FB44BA296522003FD59AB66D /* PBXTargetDependency */,
+			);
+			name = CatholicDailyUITests;
+			packageProductDependencies = (
+			);
+			productName = CatholicDailyUITests;
+			productReference = F535B29EDFA2C4BCDDD6B54E /* CatholicDailyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		5F62B99E693C2BB1AF0FD7F5 /* CatholicDaily */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = AE98379C76A9AC0143E68AA1 /* Build configuration list for PBXNativeTarget "CatholicDaily" */;
@@ -158,6 +199,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					2AD40E58BE301FEF76DD18BF = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 5F62B99E693C2BB1AF0FD7F5;
+					};
 					5F62B99E693C2BB1AF0FD7F5 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -178,6 +223,7 @@
 			projectRoot = "";
 			targets = (
 				5F62B99E693C2BB1AF0FD7F5 /* CatholicDaily */,
+				2AD40E58BE301FEF76DD18BF /* CatholicDailyUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -217,7 +263,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9579390BAC4ED986D24D7562 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2F5429824FE4A9650F2D1D89 /* CatholicDailyUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FB44BA296522003FD59AB66D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5F62B99E693C2BB1AF0FD7F5 /* CatholicDaily */;
+			targetProxy = 347922E588FC7589B7814D13 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3B9EAFF7EA6BB23E701F99B2 /* Debug */ = {
@@ -304,6 +366,42 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		82B5B7D69663BCF62AEF538E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomstoll.CatholicDailyUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CatholicDaily;
+			};
+			name = Release;
+		};
+		B5D830F101218AC2D8385ACA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tomstoll.CatholicDailyUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = CatholicDaily;
 			};
 			name = Debug;
 		};
@@ -404,6 +502,15 @@
 			buildConfigurations = (
 				3B9EAFF7EA6BB23E701F99B2 /* Debug */,
 				FE48957F940B740C4878F0B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FE26AF75D0A9F90DE31604CD /* Build configuration list for PBXNativeTarget "CatholicDailyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B5D830F101218AC2D8385ACA /* Debug */,
+				82B5B7D69663BCF62AEF538E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

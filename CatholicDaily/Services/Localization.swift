@@ -73,6 +73,9 @@ struct Strings {
           "Нумерація псалмів за Вульгатою.")
     }
     var textSize: String { t("Text size", "Rozmiar tekstu", "Розмір тексту") }
+    var sizeSmall: String { t("Small", "Mały", "Малий") }
+    var sizeMedium: String { t("Medium", "Średni", "Середній") }
+    var sizeLarge: String { t("Large", "Duży", "Великий") }
 
     // Highlights
     var highlights: String { t("Highlights", "Podkreślenia", "Виділення") }

@@ -8,6 +8,10 @@ A small, native iOS 17+ SwiftUI app for daily Catholic reading. Offline Bible, c
 open CatholicDaily.xcodeproj
 ```
 
+| Today | Reader | Polish |
+| --- | --- | --- |
+| ![Today](Screenshots/today.png) | ![Reader](Screenshots/reader.png) | ![Polish](Screenshots/polish.png) |
+
 Select an iOS 17+ simulator or device and run. The project is generated, so after editing `project.yml` run `xcodegen generate` (Homebrew: `brew install xcodegen`). The generated `CatholicDaily.xcodeproj` is checked in.
 
 ## What it does
@@ -67,7 +71,13 @@ The model layer compiles as a macOS executable and checks the canon table, refer
 ./Scripts/run_tests.sh
 ```
 
-The SwiftUI views and the SwiftData container need a simulator and are not covered by this harness.
+The SwiftUI views and the SwiftData container need a simulator, so they are covered by UI tests instead:
+
+```sh
+./Scripts/run_ui_tests.sh
+```
+
+The script boots a simulator named `CatholicDaily` (override with `DEVICE_NAME`), removes the app so each run starts clean, and drives the real UI: open a reading, highlight a verse, relaunch to check the highlight persisted, browse Genesis, switch to Polish, and open a deuterocanonical book to confirm the fallback edition is named. Screenshots from each step land in the result bundle at `.build/result.xcresult`.
 
 ## Data notes
 

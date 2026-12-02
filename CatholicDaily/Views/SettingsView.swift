@@ -53,9 +53,11 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(language.endonym)
                                 .foregroundStyle(.primary)
-                            Text(language.englishName)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
+                            if language.englishName != language.endonym {
+                                Text(language.englishName)
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                         Spacer()
                         if languageStore.language == language {

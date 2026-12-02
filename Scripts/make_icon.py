@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the 1024pt app icon: an ink field, a cream cross, a gold rule."""
+"""Draw the 1024pt app icon: an ink field with a cream cross."""
 import struct
 import zlib
 from pathlib import Path
@@ -19,15 +19,12 @@ def shade(x, y):
     t = y / (SIZE - 1)
     colour = blend((0x1C, 0x1A, 0x15), (0x11, 0x10, 0x0C), t)
 
-    # Upright of the cross, with soft edges.
-    if 486 <= x <= 538 and 200 <= y <= 820:
+    # Upright of the cross.
+    if 490 <= x <= 534 and 232 <= y <= 792:
         return INK
-    # Crossbar.
-    if 328 <= x <= 696 and 360 <= y <= 412:
+    # Crossbar, set at the golden section.
+    if 306 <= x <= 718 and 372 <= y <= 416:
         return INK
-    # Gold rule beneath the cross: a book's baseline.
-    if 300 <= x <= 724 and 880 <= y <= 887:
-        return GOLD
     return colour
 
 

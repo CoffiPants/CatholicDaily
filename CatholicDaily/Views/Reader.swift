@@ -46,6 +46,7 @@ struct ReadingDetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 if let book {
@@ -136,12 +137,13 @@ struct ChapterReaderView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Aa 1") { textSize = 17 }
-                    Button("Aa 2") { textSize = 20 }
-                    Button("Aa 3") { textSize = 23 }
+                    Button(strings.sizeSmall) { textSize = 17 }
+                    Button(strings.sizeMedium) { textSize = 20 }
+                    Button(strings.sizeLarge) { textSize = 23 }
                 } label: {
                     Image(systemName: "textformat.size")
                 }

@@ -82,7 +82,6 @@ struct TodayView: View {
                 header
                 if let entry = model.entry {
                     seasonCard(entry)
-                    streakRow
                     readingsSection(entry)
                     footer(entry)
                 } else if model.isLoadingFirstTime {
@@ -171,6 +170,7 @@ struct TodayView: View {
                     Text(strings.seasonName(day.seasonRaw))
                         .sectionLabel()
                     if !day.grade.isEmpty {
+                        Text("·").sectionLabel().foregroundStyle(.quaternary)
                         Text(strings.gradeName(day.grade))
                             .sectionLabel()
                             .foregroundStyle(.tertiary)
@@ -195,22 +195,6 @@ struct TodayView: View {
         }
         .padding(18)
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-
-    private var streakRow: some View {
-        let streak = Streak.current(from: Set(readingDays.map(\.dayKey)))
-        return HStack {
-            Label("\(strings.streak): \(strings.dayCount(streak))",
-                  systemImage: "flame")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-            Spacer()
-            if readingDays.contains(where: { $0.dayKey == Date.now.dayKey }) {
-                Label(strings.readTodayDone, systemImage: "checkmark.circle.fill")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        }
     }
 
     // MARK: Readings
