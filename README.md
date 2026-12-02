@@ -14,6 +14,15 @@ open CatholicDaily.xcodeproj
 
 Select an iOS 17+ simulator or device and run. The project is generated, so after editing `project.yml` run `xcodegen generate` (Homebrew: `brew install xcodegen`). The generated `CatholicDaily.xcodeproj` is checked in.
 
+### Sideload to an iPhone
+
+```sh
+./Scripts/package_ipa.sh
+open -a FlareStore .build/CatholicDaily-unsigned.ipa
+```
+
+FlareStore imports the app under Unsigned Apps. Press Sign, then Install, and pick the connected phone. The certificate and provisioning profile come from FlareStore; the profile must list the phone's UDID. Rebuild and reinstall after code changes.
+
 ## What it does
 
 The app opens on **Gospel**, with today's Gospel already rendered. The date, liturgical season, colour, and celebration sit above the text. On first launch the app reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen.
