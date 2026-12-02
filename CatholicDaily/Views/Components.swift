@@ -65,8 +65,11 @@ enum LiturgicalColour {
     }
 }
 
-/// Weekday above the date, with the reading streak at the trailing edge.
+/// Weekday and date, with the reading streak at the trailing edge.
 struct DateHeader: View {
+    let date: Date
+    var onToday: (() -> Void)?
+
     @Environment(LanguageStore.self) private var languageStore
     @Query private var readingDays: [ReadingDay]
 
@@ -74,17 +77,29 @@ struct DateHeader: View {
         Streak.current(from: Set(readingDays.map(\.dayKey)))
     }
 
+    private var isToday: Bool {
+        Calendar.current.isDateInToday(date)
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(Date.now.formatted(.dateTime.weekday(.wide).locale(languageStore.locale)))
-                    .sectionLabel()
-                Spacer()
-                streakBadge
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text(date.formatted(.dateTime.weekday(.wide).month(.wide).day().locale(languageStore.locale)))
+                .font(.system(.caption, design: .serif, weight: .semibold))
+                .textCase(.uppercase)
+                .tracking(1.2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 4)
+            if !isToday, let onToday {
+                Button(languageStore.strings.today, action: onToday)
+                    .font(.caption2.weight(.semibold))
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background(Color(.secondarySystemBackground), in: Capsule())
             }
-            Text(Date.now.formatted(.dateTime.day().month(.wide).locale(languageStore.locale)))
-                .font(.system(size: 38, weight: .regular, design: .serif))
-                .padding(.top, 2)
+            streakBadge
         }
     }
 
@@ -114,34 +129,17 @@ struct SeasonCard: View {
                 .fill(colour)
                 .frame(width: 3)
                 .clipShape(Capsule())
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 6) {
-                    Text(strings.seasonName(day.seasonRaw))
-                        .sectionLabel()
-                    if !day.grade.isEmpty {
-                        Text("·").sectionLabel().foregroundStyle(.quaternary)
-                        Text(strings.gradeName(day.grade))
-                            .sectionLabel()
-                            .foregroundStyle(.tertiary)
-                    }
-                }
+            VStack(alignment: .leading, spacing: 5) {
+                Text(strings.seasonName(day.seasonRaw))
+                    .sectionLabel()
                 Text(strings.celebration(day.celebrationName, key: day.celebrationKey))
-                    .font(.system(.title3, design: .serif))
+                    .font(.system(.body, design: .serif))
                     .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(colour)
-                        .frame(width: 7, height: 7)
-                        .overlay(Circle().strokeBorder(.separator, lineWidth: colour == .white ? 1 : 0))
-                    Text(strings.colourName(day.colourRaw))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
             }
             .padding(.leading, 14)
             .padding(.vertical, 2)
         }
-        .padding(18)
+        .padding(16)
         .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }

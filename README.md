@@ -25,15 +25,17 @@ FlareStore imports the app under Unsigned Apps. Press Sign, then Install, and pi
 
 ## What it does
 
-The app opens on **Gospel**, with today's Gospel already rendered. The date, liturgical season, colour, and celebration sit above the text. On first launch the app reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen.
+The app opens on **Gospel**, with today's Gospel already rendered. The date sits in a small line above the reference; the liturgical season and celebration sit below the passage. Swipe left or right to move through the days, and tap Today to return. The book button in the toolbar and the link under the passage open the full chapter.
 
-**Readings** lists the first reading, psalm, second reading, acclamation, and Gospel for the day. The Gospel row returns to the Gospel tab; the others push a reading screen with a link to the full chapter.
+On first launch the app reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen.
 
-**Bible** lists the 73-book Catholic canon, opens a chapter, and lets you tap a verse to highlight it. Highlights and notes are stored in SwiftData.
+**Readings** lists the first reading, psalm, second reading, acclamation, and Gospel for the day. The Gospel row returns to the Gospel tab; the others push a reading screen with a link to the full chapter. Swiping moves both tabs through the same day.
+
+**Bible** lists the 73-book Catholic canon, opens a chapter, and lets you tap a verse to highlight it. A long press opens the colour palette, where the swatches show their real tints. Highlights and notes are stored in SwiftData.
 
 **Saved** opens from the bookmark button in the toolbar on either tab. It shows the reading streak and every highlight.
 
-**Settings** switches between English, Polish, and Ukrainian, sets the reader size, and clears the calendar cache.
+**Settings** switches between English, Polish, and Ukrainian, sets the reader size, and lists the bundled scripture editions and data sources under About.
 
 ## Structure
 
@@ -88,7 +90,7 @@ The SwiftUI views and the SwiftData container need a simulator, so they are cove
 ./Scripts/run_ui_tests.sh
 ```
 
-The script boots a simulator named `CatholicDaily` (override with `DEVICE_NAME`), removes the app so each run starts clean, and drives the real UI: confirm the Gospel is open on launch, highlight a verse, check it in Saved, relaunch to confirm it persisted, visit the Readings tab, browse Genesis, switch to Polish, and open a deuterocanonical book to confirm the fallback edition is named. Screenshots from each step land in the result bundle at `.build/result.xcresult`.
+The script boots a simulator named `CatholicDaily` (override with `DEVICE_NAME`), removes the app so each run starts clean, and drives the real UI: confirm the Gospel is open on launch, highlight a verse, check it in Saved, relaunch to confirm it persisted, visit the Readings tab, browse Genesis, switch to Polish, open a deuterocanonical book to confirm the fallback edition is named, pick a colour from the long-press palette, swipe to the next day, and open the full chapter from the Gospel. Screenshots from each step land in the result bundle at `.build/result.xcresult`.
 
 ## Data notes
 

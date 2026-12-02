@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// Today's full reading list. The Gospel row sends the user to the Gospel tab,
-/// which is where the app opens.
+/// The selected day's full reading list. The Gospel row sends the user to the
+/// Gospel tab, which is where the app opens.
 struct ReadingsView: View {
     @Environment(LanguageStore.self) private var languageStore
     @Environment(TodayModel.self) private var model
@@ -16,11 +16,13 @@ struct ReadingsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                DateHeader()
+                DateHeader(date: model.date) {
+                    Task { await model.goToToday() }
+                }
 
                 if let day = model.entry {
-                    SeasonCard(day: day)
                     readingsSection(day)
+                    SeasonCard(day: day)
                     footer(day)
                 } else {
                     ReadingsUnavailableView(isLoading: model.isLoadingFirstTime) {
@@ -35,6 +37,7 @@ struct ReadingsView: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { await model.load(force: true) }
+        .simultaneousGesture(daySwipe)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
@@ -59,11 +62,18 @@ struct ReadingsView: View {
         .sheet(isPresented: $showingSettings) {
             SettingsView()
         }
-        .onReceive(NotificationCenter.default.publisher(for: .calendarCacheCleared)) { _ in
-            model.invalidate()
-            Task { await model.load(force: true) }
-        }
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var daySwipe: some Gesture {
+        DragGesture(minimumDistance: 40)
+            .onEnded { value in
+                let horizontal = value.translation.width
+                guard abs(horizontal) > 60,
+                      abs(horizontal) > abs(value.translation.height) * 1.4
+                else { return }
+                Task { await model.step(horizontal < 0 ? 1 : -1) }
+            }
     }
 
     private func readingsSection(_ day: LiturgicalDay) -> some View {

@@ -14,6 +14,7 @@ struct Strings {
     }
 
     // Tabs
+    var today: String { t("Today", "Dziś", "Сьогодні") }
     var bible: String { t("Bible", "Biblia", "Біблія") }
     var saved: String { t("Saved", "Zapisane", "Збережене") }
     var settings: String { t("Settings", "Ustawienia", "Налаштування") }
@@ -25,6 +26,7 @@ struct Strings {
     var acclamation: String { t("Gospel acclamation", "Aklamacja", "Спів перед Євангелієм") }
     var gospel: String { t("Gospel", "Ewangelia", "Євангеліє") }
     var readings: String { t("Readings", "Czytania", "Читання") }
+    var readFullChapter: String { t("Read full chapter", "Cały rozdział", "Повний розділ") }
     var noSecondReading: String { t("A second reading is read on Sundays and solemnities.", "Drugie czytanie czytane jest w niedziele i uroczystości.", "Друге читання читається в неділі та урочистості.") }
 
     // Today
@@ -93,20 +95,16 @@ struct Strings {
 
     // Settings
     var languageTitle: String { t("Language", "Język", "Мова") }
-    var scriptureTitle: String { t("Scripture", "Pismo Święte", "Святе Письмо") }
     var appearance: String { t("Appearance", "Wygląd", "Вигляд") }
     var about: String { t("About", "O aplikacji", "Про застосунок") }
     var version: String { t("Version", "Wersja", "Версія") }
-    var bundledEdition: String { t("Bundled", "Wbudowane", "Вбудоване") }
+    var liturgicalCalendar: String { t("liturgical calendar", "kalendarz liturgiczny", "літургійний календар") }
+    var publicDomain: String { t("public domain", "domena publiczna", "суспільне надбання") }
     var canonNote: String {
         t("The Polish and Ukrainian editions carry the 66-book canon. The deuterocanonical books are read from the Douay-Rheims.",
           "Wydania polskie i ukraińskie obejmują 66 ksiąg. Księgi deuterokanoniczne czytane są z Biblii Douay-Rheims.",
           "Польське й українське видання містять 66 книг. Друдевтероканонічні книги читаються з перекладу Дуе-Реймса.")
     }
-    var dataTitle: String { t("Data", "Dane", "Дані") }
-    var clearCache: String { t("Clear cached calendar", "Wyczyść kalendarz", "Очистити кеш календаря") }
-    var cacheCleared: String { t("Calendar cache cleared", "Kalendarz wyczyszczony", "Кеш очищено") }
-    var sourceTitle: String { t("Sources", "Źródła", "Джерела") }
 
     var languageName: String { language.endonym }
 

@@ -46,6 +46,18 @@ final class VerseHighlighter {
         try? context?.save()
     }
 
+    /// Applies a colour without toggling an existing highlight off.
+    func set(verse: Int, colour: HighlightColour) {
+        if let existing = byVerse[verse] {
+            existing.colourRaw = colour.rawValue
+        } else {
+            let highlight = Highlight(bookID: bookID, chapter: chapter, verse: verse, colourRaw: colour.rawValue)
+            context?.insert(highlight)
+            byVerse[verse] = highlight
+        }
+        try? context?.save()
+    }
+
     func note(_ verse: Int) -> Binding<String> {
         Binding(
             get: { [weak self] in self?.byVerse[verse]?.note ?? "" },
@@ -64,7 +76,8 @@ final class VerseHighlighter {
     }
 }
 
-/// A single verse with its number, tap-to-highlight, and a colour menu.
+/// A single verse with its number, tap-to-highlight, and a long-press colour
+/// palette that shows the actual highlight colours.
 struct VerseView: View {
     let number: Int
     let text: String
@@ -74,6 +87,7 @@ struct VerseView: View {
 
     @Environment(LanguageStore.self) private var languageStore
     @State private var showingNote = false
+    @State private var showingPalette = false
 
     private var highlight: Highlight? { highlighter.byVerse[number] }
     private var strings: Strings { languageStore.strings }
@@ -109,33 +123,40 @@ struct VerseView: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture {
-            withAnimation(.easeOut(duration: 0.18)) {
-                highlighter.toggle(verse: number)
+        .gesture(
+            ExclusiveGesture(
+                LongPressGesture(minimumDuration: 0.35),
+                TapGesture()
+            )
+            .onEnded { value in
+                switch value {
+                case .first:
+                    showingPalette = true
+                case .second:
+                    withAnimation(.easeOut(duration: 0.18)) {
+                        highlighter.toggle(verse: number)
+                    }
+                }
             }
+        )
+        .accessibilityAction(named: Text(strings.highlightWith)) {
+            showingPalette = true
         }
-        .contextMenu {
-            ForEach(HighlightColour.allCases) { colour in
-                Button {
-                    highlighter.toggle(verse: number, colour: colour)
-                } label: {
-                    Label(colour.name(languageStore.language), systemImage: "circle.fill")
+        .sheet(isPresented: $showingPalette) {
+            HighlightPalette(
+                current: highlight?.colour,
+                hasHighlight: highlight != nil,
+                canNote: showsNote,
+                onPick: { colour in
+                    highlighter.set(verse: number, colour: colour)
+                },
+                onNote: { showingNote = true },
+                onRemove: {
+                    if highlight != nil {
+                        highlighter.toggle(verse: number)
+                    }
                 }
-            }
-            if showsNote {
-                Button {
-                    showingNote = true
-                } label: {
-                    Label(strings.note, systemImage: "text.bubble")
-                }
-            }
-            if highlight != nil {
-                Button(role: .destructive) {
-                    highlighter.toggle(verse: number)
-                } label: {
-                    Label(strings.removeHighlight, systemImage: "eraser")
-                }
-            }
+            )
         }
         .sheet(isPresented: $showingNote) {
             NavigationStack {
@@ -153,6 +174,83 @@ struct VerseView: View {
             }
             .presentationDetents([.medium])
         }
+    }
+}
+
+/// Compact colour picker. Unlike a context menu, this renders the real tints.
+private struct HighlightPalette: View {
+    let current: HighlightColour?
+    let hasHighlight: Bool
+    let canNote: Bool
+    let onPick: (HighlightColour) -> Void
+    let onNote: () -> Void
+    let onRemove: () -> Void
+
+    @Environment(LanguageStore.self) private var languageStore
+    @Environment(\.dismiss) private var dismiss
+
+    private var strings: Strings { languageStore.strings }
+
+    var body: some View {
+        VStack(spacing: 22) {
+            HStack(spacing: 16) {
+                ForEach(HighlightColour.allCases) { colour in
+                    Button {
+                        onPick(colour)
+                        dismiss()
+                    } label: {
+                        Circle()
+                            .fill(colour.tint)
+                            .frame(width: 40, height: 40)
+                            .overlay {
+                                if colour == current {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 14, weight: .bold))
+                                        .foregroundStyle(.white)
+                                        .shadow(radius: 1)
+                                }
+                            }
+                            .overlay {
+                                Circle()
+                                    .strokeBorder(
+                                        .primary.opacity(colour == current ? 0.55 : 0.08),
+                                        lineWidth: colour == current ? 2 : 1
+                                    )
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(colour.name(languageStore.language))
+                    .accessibilityAddTraits(colour == current ? [.isSelected] : [])
+                }
+            }
+            .padding(.top, 24)
+
+            HStack(spacing: 22) {
+                if canNote {
+                    Button {
+                        dismiss()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            onNote()
+                        }
+                    } label: {
+                        Label(strings.note, systemImage: "text.bubble")
+                    }
+                }
+                if hasHighlight {
+                    Button(role: .destructive) {
+                        onRemove()
+                        dismiss()
+                    } label: {
+                        Label(strings.removeHighlight, systemImage: "eraser")
+                    }
+                }
+            }
+            .font(.footnote)
+
+            Spacer(minLength: 0)
+        }
+        .presentationDetents([.height(190)])
+        .presentationDragIndicator(.visible)
     }
 }
 

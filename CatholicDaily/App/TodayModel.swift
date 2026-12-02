@@ -9,9 +9,11 @@ final class TodayModel {
     private(set) var isRefreshing = false
     private(set) var lastError: String?
     private(set) var isLoaded = false
+    private(set) var date = Calendar.current.startOfDay(for: .now)
 
     private var context: ModelContext?
     private let service = LiturgicalService()
+    private var lastAttempt: Date?
 
     func attach(_ context: ModelContext) {
         self.context = context
@@ -21,31 +23,38 @@ final class TodayModel {
         entry == nil && isRefreshing
     }
 
+    var isToday: Bool {
+        Calendar.current.isDateInToday(date)
+    }
+
     func load(force: Bool = false) async {
         guard let context else { return }
-        let key = Date.now.dayKey
 
         if !isLoaded {
             SeedLoader.importIfNeeded(into: context)
-            entry = storedDay(key, in: context)
             isLoaded = true
         }
+        entry = storedDay(date.dayKey, in: context)
 
         if !force, let entry, entry.fetchedAt.timeIntervalSinceNow > -6 * 3600 {
             return
         }
         if isRefreshing { return }
+        if !force, let lastAttempt, lastAttempt.timeIntervalSinceNow > -30 {
+            return
+        }
 
         isRefreshing = true
         lastError = nil
+        lastAttempt = .now
         defer { isRefreshing = false }
 
-        let year = LiturgicalYear.containing(.now)
+        let year = LiturgicalYear.containing(date)
         do {
             let entries = try await service.fetch(year: year)
             guard !entries.isEmpty else { throw URLError(.cannotParseResponse) }
             store(entries, year: year, in: context)
-            entry = storedDay(key, in: context) ?? entry
+            entry = storedDay(date.dayKey, in: context)
         } catch {
             if entry == nil {
                 lastError = (error as NSError).localizedDescription
@@ -54,19 +63,24 @@ final class TodayModel {
         }
     }
 
-    /// Drops the in-memory day so a cleared store does not keep feeding the view.
-    func invalidate() {
-        entry = nil
-        isLoaded = false
-        lastError = nil
+    /// Moves to another day. Cached days change instantly; a missing day asks
+    /// the network for its liturgical year.
+    func step(_ days: Int) async {
+        guard let context,
+              let next = Calendar.current.date(byAdding: .day, value: days, to: date)
+        else { return }
+
+        date = Calendar.current.startOfDay(for: next)
+        entry = storedDay(date.dayKey, in: context)
+        if entry == nil {
+            await load(force: true)
+        }
     }
 
-    func clearCache() {
-        guard let context else { return }
-        try? context.delete(model: LiturgicalDay.self)
-        try? context.delete(model: CachedYear.self)
-        try? context.save()
-        entry = nil
+    func goToToday() async {
+        date = Calendar.current.startOfDay(for: .now)
+        entry = context.flatMap { storedDay(date.dayKey, in: $0) }
+        await load()
     }
 
     private func storedDay(_ key: String, in context: ModelContext) -> LiturgicalDay? {

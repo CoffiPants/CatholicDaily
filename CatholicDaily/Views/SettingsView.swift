@@ -1,14 +1,10 @@
 import SwiftUI
-import SwiftData
 
 struct SettingsView: View {
     @Environment(LanguageStore.self) private var languageStore
     @Environment(ScriptureLibrary.self) private var library
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     @AppStorage("readerTextSize") private var textSize: Double = 19
-
-    @State private var confirmingClear = false
 
     private var strings: Strings { languageStore.strings }
 
@@ -16,9 +12,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 languageSection
-                scriptureSection
                 appearanceSection
-                dataSection
                 aboutSection
             }
             .navigationTitle(strings.settings)
@@ -32,12 +26,6 @@ struct SettingsView: View {
                 for language in AppLanguage.allCases {
                     library.load(language)
                 }
-            }
-            .confirmationDialog(strings.clearCache, isPresented: $confirmingClear, titleVisibility: .visible) {
-                Button(strings.clearCache, role: .destructive) {
-                    clearCalendar()
-                }
-                Button(strings.cancel, role: .cancel) {}
             }
         }
     }
@@ -77,30 +65,6 @@ struct SettingsView: View {
         }
     }
 
-    private var scriptureSection: some View {
-        Section(strings.scriptureTitle) {
-            ForEach(AppLanguage.allCases) { language in
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(library.title(for: language))
-                            .font(.system(.body, design: .serif))
-                        Text(language.englishName)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    if library.hasEdition(language) {
-                        Text(strings.bundledEdition)
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                    } else {
-                        ProgressView().controlSize(.mini)
-                    }
-                }
-            }
-        }
-    }
-
     private var appearanceSection: some View {
         Section(strings.appearance) {
             VStack(alignment: .leading, spacing: 8) {
@@ -117,31 +81,19 @@ struct SettingsView: View {
         }
     }
 
-    private var dataSection: some View {
-        Section(strings.dataTitle) {
-            Button(strings.clearCache, role: .destructive) {
-                confirmingClear = true
-            }
-        }
-    }
-
     private var aboutSection: some View {
         Section(strings.about) {
             LabeledContent(strings.version, value: Bundle.main.appVersion)
+            ForEach(AppLanguage.allCases) { language in
+                LabeledContent(library.title(for: language), value: language.endonym)
+            }
             Link(destination: URL(string: "https://litcal.johnromanodorazio.com")!) {
-                LabeledContent("LitCal", value: "liturgical calendar")
+                LabeledContent("LitCal", value: strings.liturgicalCalendar)
             }
             Link(destination: URL(string: "https://github.com/digitalhydra/Bible-DouayRheims")!) {
-                LabeledContent("Douay-Rheims", value: "public domain")
+                LabeledContent("Douay-Rheims", value: strings.publicDomain)
             }
         }
-    }
-
-    private func clearCalendar() {
-        try? context.delete(model: LiturgicalDay.self)
-        try? context.delete(model: CachedYear.self)
-        try? context.save()
-        NotificationCenter.default.post(name: .calendarCacheCleared, object: nil)
     }
 }
 
@@ -151,8 +103,4 @@ extension Bundle {
         let build = infoDictionary?["CFBundleVersion"] as? String ?? "1"
         return "\(short) (\(build))"
     }
-}
-
-extension Notification.Name {
-    static let calendarCacheCleared = Notification.Name("CatholicDaily.calendarCacheCleared")
 }

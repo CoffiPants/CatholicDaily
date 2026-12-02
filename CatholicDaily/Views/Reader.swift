@@ -5,7 +5,6 @@ import SwiftData
 /// Gospel tab and the reading detail screen.
 struct PassageBody: View {
     let reference: ReadingReference
-    var showsEdition = true
 
     @Environment(LanguageStore.self) private var languageStore
     @Environment(ScriptureLibrary.self) private var library
@@ -13,7 +12,6 @@ struct PassageBody: View {
     @AppStorage("readerTextSize") private var textSize: Double = 19
 
     @State private var verses: [(Int, String)] = []
-    @State private var editionTitle: String?
     @State private var loaded = false
     @State private var highlighter = VerseHighlighter()
 
@@ -32,12 +30,6 @@ struct PassageBody: View {
                     ForEach(verses, id: \.0) { number, text in
                         VerseView(number: number, text: text, size: textSize, highlighter: highlighter)
                     }
-                }
-                if showsEdition, let editionTitle {
-                    Text(editionTitle)
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
-                        .padding(.top, 2)
                 }
             }
         }
@@ -59,7 +51,6 @@ struct PassageBody: View {
             language: languageStore.language
         )
         verses = result?.verses ?? []
-        editionTitle = result?.content.editionTitle
         highlighter.load(bookID: book.id, chapter: reference.targetChapter, context: context)
         Journal.markReadToday(in: context)
         loaded = true

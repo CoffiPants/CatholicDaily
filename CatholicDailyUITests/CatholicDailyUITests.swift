@@ -22,6 +22,7 @@ final class CatholicDailyUITests: XCTestCase {
             app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'he came nigh the sea of Galilee'")).firstMatch.exists,
             "Gospel verses render without a tap"
         )
+        XCTAssertFalse(app.staticTexts["Douay-Rheims"].exists, "The edition label stays out of the daily reading")
         attach("01-gospel")
 
         // Highlight a verse, then check it in Saved.
@@ -116,6 +117,46 @@ final class CatholicDailyUITests: XCTestCase {
             "Polish edition lacks Wisdom, so the reader names the fallback edition"
         )
         attach("11-fallback")
+    }
+
+    func testF_ColourPalette() throws {
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20))
+        let verse = app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'he came nigh the sea of Galilee'")).firstMatch
+        verse.press(forDuration: 0.7)
+
+        XCTAssertTrue(app.buttons["Sage"].waitForExistence(timeout: 5), "Long press opens the colour palette")
+        XCTAssertTrue(app.buttons["Amber"].exists, "Every colour is named")
+        attach("12-palette")
+
+        app.buttons["Sage"].tap()
+        app.buttons["Saved"].tap()
+        XCTAssertTrue(app.staticTexts["Matthew 15:29"].waitForExistence(timeout: 10), "The coloured highlight is saved")
+        attach("13-saved-sage")
+    }
+
+    func testG_SwipeDays() throws {
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20))
+
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Mark 16:15–20"].waitForExistence(timeout: 10), "Swipe left shows the next day")
+        attach("14-next-day")
+
+        app.buttons["Today"].tap()
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 10), "Today returns to the current day")
+    }
+
+    func testH_ScrollAndFullChapter() throws {
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20))
+
+        for _ in 0..<4 {
+            app.swipeUp()
+        }
+        XCTAssertTrue(app.buttons["Read full chapter"].waitForExistence(timeout: 5), "The passage scrolls and offers the full chapter")
+        attach("15-full-chapter")
+
+        app.buttons["Read full chapter"].tap()
+        XCTAssertTrue(app.staticTexts["Chapter 15"].waitForExistence(timeout: 10), "The full chapter opens")
+        attach("16-chapter-15")
     }
 
     private func attach(_ name: String) {
