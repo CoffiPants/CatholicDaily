@@ -7,8 +7,17 @@ struct ReadingReference: Identifiable, Hashable {
     let id = UUID()
     let raw: String
     let book: BookInfo?
-    let chapter: Int
-    let ranges: [ClosedRange<Int>]
+    /// A reading can cross a chapter boundary, such as Matthew 9:35–38; 10:1, 5a, 6–8.
+    let segments: [Segment]
+
+    struct Segment: Hashable {
+        let chapter: Int
+        let ranges: [ClosedRange<Int>]
+    }
+
+    /// The first chapter, kept for callers that open a single chapter.
+    var chapter: Int { segments.first?.chapter ?? 1 }
+    var ranges: [ClosedRange<Int>] { segments.first?.ranges ?? [] }
 
     var isPsalm: Bool { book?.id == "psalms" }
 
@@ -19,11 +28,15 @@ struct ReadingReference: Identifiable, Hashable {
 
     func display(_ language: AppLanguage) -> String {
         guard let book else { return raw }
-        var text = "\(book.name(language)) \(chapter)"
-        if !ranges.isEmpty {
-            text += ":" + Self.format(ranges)
-        }
-        return text
+        return segments.enumerated().map { index, segment in
+            var text = index == 0
+                ? "\(book.name(language)) \(segment.chapter)"
+                : "\(segment.chapter)"
+            if !segment.ranges.isEmpty {
+                text += ":" + Self.format(segment.ranges)
+            }
+            return text
+        }.joined(separator: "; ")
     }
 
     func shortDisplay(_ language: AppLanguage) -> String {
@@ -33,7 +46,8 @@ struct ReadingReference: Identifiable, Hashable {
 
     static func format(_ ranges: [ClosedRange<Int>]) -> String {
         ranges.map { range in
-            range.lowerBound == range.upperBound
+            if range.upperBound == Int.max { return "\(range.lowerBound)" }
+            return range.lowerBound == range.upperBound
                 ? "\(range.lowerBound)"
                 : "\(range.lowerBound)–\(range.upperBound)"
         }.joined(separator: ", ")
@@ -43,6 +57,10 @@ struct ReadingReference: Identifiable, Hashable {
         var working = text
             .replacingOccurrences(of: "\u{00a0}", with: " ")
             .trimmingCharacters(in: .whitespacesAndNewlines)
+        // The lectionary offers alternatives with a pipe; show the first.
+        if let bar = working.firstIndex(of: "|") {
+            working = String(working[..<bar]).trimmingCharacters(in: .whitespaces)
+        }
         for prefix in ["Cf.", "cf.", "See ", "see "] where working.hasPrefix(prefix) {
             working = String(working.dropFirst(prefix.count)).trimmingCharacters(in: .whitespaces)
         }
@@ -60,11 +78,62 @@ struct ReadingReference: Identifiable, Hashable {
         let book = Canon.book(alias: bookName.folded)
             ?? Canon.book(alias: Self.normalized(bookName).folded)
 
-        var ranges: [ClosedRange<Int>] = []
-        if match.range(at: 3).location != NSNotFound, let verseRange = Range(match.range(at: 3), in: working) {
-            ranges = parseVerses(String(working[verseRange]))
+        let tail = match.range(at: 3).location != NSNotFound
+            ? String(working[Range(match.range(at: 3), in: working)!])
+            : ""
+        let body = tail.isEmpty ? "\(chapter)" : "\(chapter):\(tail)"
+        let segments = parseSegments(body)
+        return ReadingReference(
+            raw: text,
+            book: book,
+            segments: segments.isEmpty ? [Segment(chapter: chapter, ranges: [])] : segments
+        )
+    }
+
+    /// Parses `9:35-38;10:1, 5a, 6-8` and `14:1—15:47`.
+    private static func parseSegments(_ body: String) -> [Segment] {
+        body.split(separator: ";").flatMap { parseSegment(String($0)) }
+    }
+
+    private static func parseSegment(_ part: String) -> [Segment] {
+        let trimmed = part.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return [] }
+
+        // A cross-chapter range runs from a verse to the end of that chapter,
+        // then from the start of the next chapter through the cited verse.
+        let pattern = #"^(\d+)\s*:\s*(\d+)\s*[—–-]\s*(\d+)\s*:\s*(.+)$"#
+        if let regex = try? NSRegularExpression(pattern: pattern),
+           let match = regex.firstMatch(in: trimmed, range: NSRange(trimmed.startIndex..., in: trimmed)),
+           let first = Range(match.range(at: 1), in: trimmed),
+           let start = Range(match.range(at: 2), in: trimmed),
+           let second = Range(match.range(at: 3), in: trimmed),
+           let rest = Range(match.range(at: 4), in: trimmed),
+           let firstChapter = Int(trimmed[first]),
+           let startVerse = Int(trimmed[start]),
+           let secondChapter = Int(trimmed[second]) {
+            var nextRanges = parseVerses(String(trimmed[rest]))
+            if let first = nextRanges.first {
+                // The cited verse is the end of a run from the chapter start.
+                if first.lowerBound > 1 {
+                    nextRanges[0] = 1...first.upperBound
+                }
+            } else {
+                nextRanges = [1...1]
+            }
+            return [
+                Segment(chapter: firstChapter, ranges: [startVerse...Int.max]),
+                Segment(chapter: secondChapter, ranges: nextRanges),
+            ]
         }
-        return ReadingReference(raw: text, book: book, chapter: chapter, ranges: ranges)
+
+        let pieces = trimmed.split(separator: ":", maxSplits: 1)
+        if pieces.count == 2, let chapter = Int(pieces[0].trimmingCharacters(in: .whitespaces)) {
+            return [Segment(chapter: chapter, ranges: parseVerses(String(pieces[1])))]
+        }
+        if let chapter = Int(trimmed) {
+            return [Segment(chapter: chapter, ranges: [])]
+        }
+        return []
     }
 
     /// `1Cor` → `1 Cor`, and letters glued to verse numbers (`2a`) dropped.

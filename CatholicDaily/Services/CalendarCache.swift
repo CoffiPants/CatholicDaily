@@ -9,26 +9,58 @@ enum CalendarCache {
         let existing = (try? context.fetch(FetchDescriptor<LiturgicalDay>(
             predicate: #Predicate { $0.liturgicalYear == targetYear }
         ))) ?? []
-        let index = Dictionary(uniqueKeysWithValues: existing.map { ($0.dayKey, $0) })
+        let existingByDay = Dictionary(grouping: existing, by: \.dayKey)
 
-        for entry in entries {
-            if let day = index[entry.dayKey] {
-                day.seasonRaw = entry.season
-                day.colourRaw = entry.colour
-                day.celebrationName = entry.name
-                day.celebrationKey = entry.eventKey
-                day.grade = entry.grade
-                day.firstReading = entry.readings.firstReading
-                day.responsorialPsalm = entry.readings.psalm
-                day.secondReading = entry.readings.secondReading
-                day.gospelAcclamation = entry.readings.acclamation
-                day.gospel = entry.readings.gospel
-                day.fetchedAt = fetchedAt
+        let incoming = Dictionary(grouping: entries, by: \.dayKey).compactMapValues(preferred)
+
+        for entry in incoming.values {
+            let candidates = existingByDay[entry.dayKey] ?? []
+            if let day = candidates.first(where: { !$0.gospel.isEmpty }) ?? candidates.first {
+                apply(entry, to: day, fetchedAt: fetchedAt)
+                for duplicate in candidates where duplicate.persistentModelID != day.persistentModelID {
+                    context.delete(duplicate)
+                }
             } else {
                 context.insert(LiturgicalDay(entry: entry, fetchedAt: fetchedAt))
             }
         }
         try? context.save()
+    }
+
+    /// LitCal lists an anticipated vigil Mass beside the day's own Mass, often
+    /// with no readings of its own. The day's own celebration is the one to show.
+    private static func preferred(from group: [LiturgicalEntry]) -> LiturgicalEntry? {
+        let own = group.filter { !$0.eventKey.hasSuffix("_vigil") }
+        return own.first(where: { !$0.readings.gospel.isEmpty })
+            ?? own.first
+            ?? group.first(where: { !$0.readings.gospel.isEmpty })
+            ?? group.first
+    }
+
+    private static func apply(_ entry: LiturgicalEntry, to day: LiturgicalDay, fetchedAt: Date) {
+        let sameCelebration = day.celebrationKey == entry.eventKey
+        day.seasonRaw = entry.season
+        day.colourRaw = entry.colour
+        day.celebrationName = entry.name
+        day.celebrationKey = entry.eventKey
+        day.grade = entry.grade
+
+        if !entry.readings.gospel.isEmpty || day.gospel.isEmpty {
+            day.firstReading = entry.readings.firstReading
+            day.responsorialPsalm = entry.readings.psalm
+            day.secondReading = entry.readings.secondReading
+            day.gospelAcclamation = entry.readings.acclamation
+            day.gospel = entry.readings.gospel
+        } else if !sameCelebration {
+            // The stored readings belong to a different celebration, such as a
+            // vigil that used to stand in for this day. Let the fallback refill.
+            day.firstReading = ""
+            day.responsorialPsalm = ""
+            day.secondReading = ""
+            day.gospelAcclamation = ""
+            day.gospel = ""
+        }
+        day.fetchedAt = fetchedAt
     }
 
     @MainActor
@@ -47,10 +79,10 @@ enum CalendarCache {
 enum SeedLoader {
     @MainActor
     static func importIfNeeded(into context: ModelContext) {
-        let key = Date.now.dayKey
-        var descriptor = FetchDescriptor<LiturgicalDay>(predicate: #Predicate { $0.dayKey == key })
-        descriptor.fetchLimit = 1
-        if let existing = try? context.fetch(descriptor), !existing.isEmpty { return }
+        let key = AppClock.today.dayKey
+        let descriptor = FetchDescriptor<LiturgicalDay>(predicate: #Predicate { $0.dayKey == key })
+        let existing = (try? context.fetch(descriptor)) ?? []
+        if existing.contains(where: { !$0.gospel.isEmpty }) { return }
 
         guard let url = Bundle.main.url(forResource: "calendar", withExtension: "json", subdirectory: "Seed"),
               let data = try? Data(contentsOf: url),

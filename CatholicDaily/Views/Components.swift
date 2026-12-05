@@ -34,7 +34,10 @@ struct ReadingSlot: Identifiable {
     var id: ReadingKind { kind }
 
     init?(kind: ReadingKind, raw: String) {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = raw
+            .split(separator: "|", maxSplits: 1)
+            .first
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) } ?? ""
         guard !trimmed.isEmpty else { return nil }
         self.kind = kind
         self.raw = trimmed
@@ -74,11 +77,11 @@ struct DateHeader: View {
     @Query private var readingDays: [ReadingDay]
 
     private var streak: Int {
-        Streak.current(from: Set(readingDays.map(\.dayKey)))
+        Streak.current(from: Set(readingDays.map(\.dayKey)), today: AppClock.today)
     }
 
     private var isToday: Bool {
-        Calendar.current.isDateInToday(date)
+        AppClock.isToday(date)
     }
 
     var body: some View {

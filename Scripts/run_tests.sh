@@ -17,6 +17,7 @@ SOURCES=(
   "CatholicDaily/Models/Store.swift"
   "CatholicDaily/Services/Localization.swift"
   "CatholicDaily/Services/LiturgicalService.swift"
+  "CatholicDaily/Services/DailyMissalService.swift"
   "Tests/main.swift"
 )
 

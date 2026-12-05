@@ -8,8 +8,9 @@ final class CatholicDailyUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        // Launch arguments override UserDefaults, so every test starts in English.
-        app.launchArguments = ["-appLanguage", "en"]
+        // Launch arguments override UserDefaults, so every test starts in
+        // English on the same liturgical day.
+        app.launchArguments = ["-appLanguage", "en", "-appDate", "2026-12-02"]
         app.launch()
     }
 
@@ -93,7 +94,7 @@ final class CatholicDailyUITests: XCTestCase {
 
     func testE_DeuterocanonicalFallsBack() throws {
         app.terminate()
-        app.launchArguments = ["-appLanguage", "pl"]
+        app.launchArguments = ["-appLanguage", "pl", "-appDate", "2026-12-02"]
         app.launch()
 
         app.tabBars.buttons["Biblia"].tap()
@@ -157,6 +158,67 @@ final class CatholicDailyUITests: XCTestCase {
         app.buttons["Read full chapter"].tap()
         XCTAssertTrue(app.staticTexts["Chapter 15"].waitForExistence(timeout: 10), "The full chapter opens")
         attach("16-chapter-15")
+    }
+
+    func testI_WeekdayBeatsEmptyVigil() throws {
+        XCTAssertTrue(app.staticTexts["Matthew 15:29–37"].waitForExistence(timeout: 20))
+
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Mark 16:15–20"].waitForExistence(timeout: 10))
+        app.swipeLeft()
+        XCTAssertTrue(app.staticTexts["Matthew 9:27–31"].waitForExistence(timeout: 10))
+        app.swipeLeft()
+
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'And Jesus went about all the cities'")).firstMatch.waitForExistence(timeout: 10),
+            "The weekday Gospel wins over the empty vigil entry"
+        )
+        XCTAssertFalse(app.staticTexts["No readings for this day."].exists)
+        attach("17-saturday")
+    }
+
+    func testJ_PolishVigilDayUsesWeekday() throws {
+        app.terminate()
+        app.launchArguments = ["-appLanguage", "pl", "-appDate", "2026-12-05"]
+        app.launch()
+
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Mateusza 9:35–38'")).firstMatch.waitForExistence(timeout: 20),
+            "The Polish Gospel resolves on the Advent vigil day"
+        )
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'I obchodził Jezus wszystkie miasta'")).firstMatch.exists,
+            "The weekday Gospel text renders"
+        )
+        XCTAssertFalse(app.staticTexts["Ta księga nie występuje w tym wydaniu."].exists)
+        XCTAssertFalse(app.staticTexts["Second Sunday of Advent Vigil Mass"].exists)
+
+        for _ in 0..<6 {
+            app.swipeUp()
+        }
+        XCTAssertTrue(
+            app.staticTexts["Sobota I tygodnia Adwentu"].waitForExistence(timeout: 5),
+            "The celebration name is Polish"
+        )
+        attach("18-polish-vigil-day")
+    }
+
+    func testK_SundayReadingsFallback() throws {
+        app.terminate()
+        app.launchArguments = ["-appLanguage", "en", "-appDate", "2026-12-06"]
+        app.launch()
+
+        XCTAssertTrue(app.staticTexts["Mark 1:1–8"].waitForExistence(timeout: 20), "Sunday Gospel resolves")
+        XCTAssertTrue(
+            app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'The beginning of the Gospel'")).firstMatch.exists,
+            "Sunday Gospel text renders"
+        )
+
+        for _ in 0..<6 {
+            app.swipeUp()
+        }
+        XCTAssertTrue(app.staticTexts["2nd Sunday of Advent"].waitForExistence(timeout: 5), "Sunday celebration shows")
+        attach("19-sunday")
     }
 
     private func attach(_ name: String) {

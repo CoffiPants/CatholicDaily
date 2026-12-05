@@ -9,11 +9,13 @@ final class TodayModel {
     private(set) var isRefreshing = false
     private(set) var lastError: String?
     private(set) var isLoaded = false
-    private(set) var date = Calendar.current.startOfDay(for: .now)
+    private(set) var date = AppClock.today
 
     private var context: ModelContext?
     private let service = LiturgicalService()
+    private let missal = DailyMissalService()
     private var lastAttempt: Date?
+    private var fillAttempts: [String: Date] = [:]
 
     func attach(_ context: ModelContext) {
         self.context = context
@@ -24,7 +26,7 @@ final class TodayModel {
     }
 
     var isToday: Bool {
-        Calendar.current.isDateInToday(date)
+        AppClock.isToday(date)
     }
 
     func load(force: Bool = false) async {
@@ -35,6 +37,7 @@ final class TodayModel {
             isLoaded = true
         }
         entry = storedDay(date.dayKey, in: context)
+        await fillReadingsIfNeeded()
 
         if !force, let entry, entry.fetchedAt.timeIntervalSinceNow > -6 * 3600 {
             return
@@ -55,6 +58,7 @@ final class TodayModel {
             guard !entries.isEmpty else { throw URLError(.cannotParseResponse) }
             store(entries, year: year, in: context)
             entry = storedDay(date.dayKey, in: context)
+            await fillReadingsIfNeeded()
         } catch {
             if entry == nil {
                 lastError = (error as NSError).localizedDescription
@@ -74,19 +78,41 @@ final class TodayModel {
         entry = storedDay(date.dayKey, in: context)
         if entry == nil {
             await load(force: true)
+        } else {
+            await fillReadingsIfNeeded()
         }
     }
 
     func goToToday() async {
-        date = Calendar.current.startOfDay(for: .now)
+        date = AppClock.today
         entry = context.flatMap { storedDay(date.dayKey, in: $0) }
         await load()
     }
 
+    /// LitCal has no Sunday or solemnity readings for the current year, so fill
+    /// the day from the fallback lectionary once and cache the result.
+    private func fillReadingsIfNeeded() async {
+        guard let context, let day = entry, day.gospel.isEmpty else { return }
+        if let attempt = fillAttempts[day.dayKey], attempt.timeIntervalSinceNow > -300 { return }
+        fillAttempts[day.dayKey] = .now
+
+        guard let readings = try? await missal.readings(for: date), !readings.gospel.isEmpty else { return }
+        day.firstReading = readings.firstReading
+        day.responsorialPsalm = readings.psalm
+        day.secondReading = readings.secondReading
+        day.gospelAcclamation = readings.acclamation
+        day.gospel = readings.gospel
+        try? context.save()
+        // A swipe during the fetch must not pull the view back to this day.
+        if entry?.dayKey == day.dayKey {
+            entry = day
+        }
+    }
+
     private func storedDay(_ key: String, in context: ModelContext) -> LiturgicalDay? {
-        var descriptor = FetchDescriptor<LiturgicalDay>(predicate: #Predicate { $0.dayKey == key })
-        descriptor.fetchLimit = 1
-        return try? context.fetch(descriptor).first
+        let descriptor = FetchDescriptor<LiturgicalDay>(predicate: #Predicate { $0.dayKey == key })
+        let matches = (try? context.fetch(descriptor)) ?? []
+        return matches.first(where: { !$0.gospel.isEmpty }) ?? matches.first
     }
 
     private func store(_ entries: [LiturgicalEntry], year: Int, in context: ModelContext) {
@@ -99,7 +125,7 @@ final class TodayModel {
 enum Journal {
     @MainActor
     static func markReadToday(in context: ModelContext) {
-        let key = Date.now.dayKey
+        let key = AppClock.today.dayKey
         var descriptor = FetchDescriptor<ReadingDay>(predicate: #Predicate { $0.dayKey == key })
         descriptor.fetchLimit = 1
         if (try? context.fetch(descriptor))?.isEmpty ?? true {

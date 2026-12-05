@@ -131,7 +131,7 @@ struct GospelView: View {
                 .foregroundStyle(.secondary)
             }
         } else {
-            Text(strings.textUnavailable)
+            Text(strings.noReadingsForDay)
                 .font(.system(.body, design: .serif))
                 .foregroundStyle(.secondary)
         }

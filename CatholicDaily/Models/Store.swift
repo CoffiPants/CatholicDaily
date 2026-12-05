@@ -154,6 +154,34 @@ extension LiturgicalDay {
     }
 }
 
+/// Today, or a date pinned with `-appDate yyyy-MM-dd`. UI tests pin the date
+/// so readings do not change under them.
+enum AppClock {
+    private static let pinned: Date? = {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "-appDate"),
+              arguments.indices.contains(index + 1)
+        else { return nil }
+
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = .current
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter.date(from: arguments[index + 1]).map {
+            Calendar.current.startOfDay(for: $0)
+        }
+    }()
+
+    static var today: Date {
+        pinned ?? Calendar.current.startOfDay(for: .now)
+    }
+
+    static func isToday(_ date: Date) -> Bool {
+        Calendar.current.isDate(date, inSameDayAs: today)
+    }
+}
+
 extension Date {
     var dayKey: String {
         let formatter = DateFormatter()

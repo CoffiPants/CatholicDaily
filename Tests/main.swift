@@ -72,7 +72,42 @@ let chapterOnly = ReadingReference.parse("Baruch 5")
 equal(chapterOnly?.chapter, 5, "chapter without verses parses")
 equal(chapterOnly?.ranges.isEmpty, true, "chapter without verses has no ranges")
 
+let crossChapter = ReadingReference.parse("Matthew 9:35-38;10:1, 5a, 6-8")
+equal(crossChapter?.segments.count, 2, "semicolon starts a new chapter")
+equal(crossChapter?.segments[0].chapter, 9, "first segment chapter")
+equal(crossChapter?.segments[0].ranges, [35...38], "first segment verses")
+equal(crossChapter?.segments[1].chapter, 10, "second segment chapter")
+equal(crossChapter?.segments[1].ranges, [1...1, 5...5, 6...8], "second segment verses")
+equal(crossChapter?.display(.pl), "Mateusza 9:35–38; 10:1, 5, 6–8", "cross-chapter display")
+
+let passion = ReadingReference.parse("Mark 14:1—15:47")
+equal(passion?.segments.count, 2, "cross-chapter range has two segments")
+equal(passion?.segments[0].ranges, [1...Int.max], "cross-chapter range runs to end of chapter")
+equal(passion?.segments[1].ranges, [1...47], "cross-chapter range ends in the next chapter")
+
+let alternative = ReadingReference.parse("Luke 1:26-38|Luke 1:39-47")
+equal(alternative?.segments.count, 1, "alternatives collapse to the first")
+equal(alternative?.segments.first?.ranges, [26...38], "first alternative verses")
+equal(alternative?.display(.en), "Luke 1:26–38", "first alternative display")
+
 check(ReadingReference.parse("") == nil, "empty reference is rejected")
+check(ReadingReference.parse("|") == nil, "empty alternative is rejected")
+
+// MARK: Fallback lectionary
+
+let missalJSON = """
+{"ordinaryForm":{"readings":[
+ {"kind":"first","citation":"Isaiah 40:1-5, 9-11"},
+ {"kind":"psalm","citation":"Psalm 85:9-12, 13-14"},
+ {"kind":"second","citation":"2 Peter 3:8-14"},
+ {"kind":"gospel","citation":"Mark 1:1-8"}
+]}}
+""".data(using: .utf8)!
+let missal = try! DailyMissalService.decode(missalJSON)
+equal(missal.firstReading, "Isaiah 40:1-5, 9-11", "fallback first reading")
+equal(missal.psalm, "Psalm 85:9-12, 13-14", "fallback psalm")
+equal(missal.secondReading, "2 Peter 3:8-14", "fallback second reading")
+equal(missal.gospel, "Mark 1:1-8", "fallback gospel")
 
 // MARK: Psalm numbering
 
@@ -125,6 +160,9 @@ equal(uk.celebration("x", key: "SatMemBVM2"), "Субота, спомин Пре
 equal(pl.celebration("x", key: "AdventWeekdayDec17"), "17 grudnia", "Polish late Advent day")
 equal(en.celebration("x", key: "OrdWeekday22Thursday"), "Thursday of the 22nd week of Ordinary Time", "English feria grammar")
 equal(uk.seasonName("ORDINARY_TIME"), "Звичайний час", "Ukrainian season name")
+equal(pl.celebration("x", key: "AdventWeekday1Saturday"), "Sobota I tygodnia Adwentu", "Polish Advent Saturday")
+equal(pl.celebration("Second Sunday of Advent Vigil Mass", key: "Advent2_vigil"), "II Niedziela Adwentu (Msza wigilijna)", "Polish vigil name")
+equal(uk.celebration("Second Sunday of Advent Vigil Mass", key: "Advent2_vigil"), "II Неділя Адвенту (Вігілійна Меса)", "Ukrainian vigil name")
 equal(pl.colourName("purple"), "Fioletowy", "Polish colour name")
 equal(en.celebration("Untranslatable", key: "SomeUnknownKey"), "Untranslatable", "unknown celebration passes through")
 

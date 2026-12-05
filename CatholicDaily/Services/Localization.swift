@@ -45,6 +45,16 @@ struct Strings {
           "Підключіться до інтернету один раз, щоб зберегти літургійний календар. Далі він працює офлайн.")
     }
     var retry: String { t("Try again", "Spróbuj ponownie", "Спробувати ще раз") }
+    var noReadingsForDay: String {
+        t("No readings for this day.",
+          "Brak czytań na ten dzień.",
+          "Немає читань на цей день.")
+    }
+    var readingsFallback: String {
+        t("Readings fallback",
+          "Czytania uzupełniające",
+          "Резервні читання")
+    }
 
     // Streak
     var streak: String { t("Streak", "Seria", "Серія") }
@@ -168,6 +178,18 @@ enum CelebrationNames {
     static func translate(key: String, language: AppLanguage) -> String? {
         let parts = tokenize(key)
         guard let head = parts.first else { return nil }
+
+        // Vigil Masses: Advent2_vigil, Christmas_vigil, ImmaculateConception_vigil …
+        if key.hasSuffix("_vigil") {
+            let baseKey = String(key.dropLast("_vigil".count))
+            if let base = translate(key: baseKey, language: language) {
+                switch language {
+                case .en: return "\(base) (Vigil Mass)"
+                case .pl: return "\(base) (Msza wigilijna)"
+                case .uk: return "\(base) (Вігілійна Меса)"
+                }
+            }
+        }
 
         func season(_ raw: String) -> String? {
             switch raw.lowercased() {
@@ -338,5 +360,13 @@ enum Feasts {
         "HolyFamily": [.en: "The Holy Family", .pl: "Świętej Rodziny", .uk: "Святої Родини"],
         "HolyName": [.en: "The Most Holy Name of Jesus", .pl: "Imienia Jezus", .uk: "Пресвятого Імені Ісуса"],
         "ExaltationCross": [.en: "The Exaltation of the Holy Cross", .pl: "Podwyższenia Krzyża Świętego", .uk: "Воздвиження Хреста"],
+        "BaptismLord": [.en: "The Baptism of the Lord", .pl: "Chrzest Pański", .uk: "Хрещення Господнє"],
+        "StAmbrose": [.en: "Saint Ambrose, Bishop and Doctor of the Church", .pl: "Święty Ambroży, biskup i doktor Kościoła", .uk: "Святий Амвросій, єпископ і вчитель Церкви"],
+        "StFrancisXavier": [.en: "Saint Francis Xavier, Priest", .pl: "Święty Franciszek Ksawery, kapłan", .uk: "Святий Франциск Ксав'єр, священик"],
+        "StJohnCross": [.en: "Saint John of the Cross, Priest and Doctor of the Church", .pl: "Święty Jan od Krzyża, kapłan i doktor Kościoła", .uk: "Святий Іван від Хреста, священик і вчитель Церкви"],
+        "StStephenProtomartyr": [.en: "Saint Stephen, The First Martyr", .pl: "Święty Szczepan, pierwszy męczennik", .uk: "Святий Стефан, першомученик"],
+        "HolyInnocents": [.en: "The Holy Innocents, Martyrs", .pl: "Święci Młodziankowie, męczennicy", .uk: "Святі немовлята, мученики"],
+        "StSylvesterIPope": [.en: "Saint Sylvester I, Pope", .pl: "Święty Sylwester I, papież", .uk: "Святий Сильвестр I, папа"],
+        "StsBasilGreg": [.en: "Saints Basil the Great and Gregory Nazianzen", .pl: "Święci Bazyli Wielki i Grzegorz z Nazjanzu", .uk: "Святі Василій Великий і Григорій Богослов"],
     ]
 }

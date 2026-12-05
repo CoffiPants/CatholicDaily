@@ -27,7 +27,7 @@ FlareStore imports the app under Unsigned Apps. Press Sign, then Install, and pi
 
 The app opens on **Gospel**, with today's Gospel already rendered. The date sits in a small line above the reference; the liturgical season and celebration sit below the passage. Swipe left or right to move through the days, and tap Today to return. The book button in the toolbar and the link under the passage open the full chapter.
 
-On first launch the app reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen.
+On first launch the app reads a bundled year of calendar data, then refreshes from the API and stores the result in SwiftData. A failed refresh leaves the cached day on screen. LitCal's current year carries ferial readings only, so Sundays and solemnities come from The Daily Missal and are cached with the day.
 
 **Readings** lists the first reading, psalm, second reading, acclamation, and Gospel for the day. The Gospel row returns to the Gospel tab; the others push a reading screen with a link to the full chapter. Swiping moves both tabs through the same day.
 

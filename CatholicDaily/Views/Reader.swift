@@ -11,24 +11,32 @@ struct PassageBody: View {
     @Environment(\.modelContext) private var context
     @AppStorage("readerTextSize") private var textSize: Double = 19
 
-    @State private var verses: [(Int, String)] = []
+    @State private var sections: [PassageSection] = []
     @State private var loaded = false
-    @State private var highlighter = VerseHighlighter()
+    @State private var highlighters: [Int: VerseHighlighter] = [:]
 
     private var strings: Strings { languageStore.strings }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if verses.isEmpty {
+            if sections.isEmpty {
                 if loaded {
                     Text(strings.textUnavailable)
                         .font(.system(.body, design: .serif))
                         .foregroundStyle(.secondary)
                 }
             } else {
-                LazyVStack(alignment: .leading, spacing: 2) {
-                    ForEach(verses, id: \.0) { number, text in
-                        VerseView(number: number, text: text, size: textSize, highlighter: highlighter)
+                LazyVStack(alignment: .leading, spacing: sections.count > 1 ? 20 : 2) {
+                    ForEach(sections) { section in
+                        if sections.count > 1 {
+                            Text("\(reference.book?.name(languageStore.language) ?? "") \(section.chapter)")
+                                .sectionLabel()
+                        }
+                        ForEach(section.verses, id: \.0) { number, text in
+                            if let highlighter = highlighters[section.chapter] {
+                                VerseView(number: number, text: text, size: textSize, highlighter: highlighter)
+                            }
+                        }
                     }
                 }
             }
@@ -44,17 +52,38 @@ struct PassageBody: View {
             return
         }
         await library.loadAndWait(languageStore.language)
-        let result = library.verses(
-            book: book.id,
-            chapter: reference.targetChapter,
-            ranges: reference.ranges,
-            language: languageStore.language
-        )
-        verses = result?.verses ?? []
-        highlighter.load(bookID: book.id, chapter: reference.targetChapter, context: context)
+        let language = languageStore.language
+
+        var built: [PassageSection] = []
+        var loadedHighlighters: [Int: VerseHighlighter] = [:]
+        for (index, segment) in reference.segments.enumerated() {
+            let chapter = reference.isPsalm
+                ? PsalmNumbering.vulgateChapter(for: segment.chapter)
+                : segment.chapter
+            guard let result = library.verses(
+                book: book.id,
+                chapter: chapter,
+                ranges: segment.ranges,
+                language: language
+            ) else { continue }
+
+            built.append(PassageSection(id: index, chapter: chapter, verses: result.verses))
+            let highlighter = VerseHighlighter()
+            highlighter.load(bookID: book.id, chapter: chapter, context: context)
+            loadedHighlighters[chapter] = highlighter
+        }
+
+        sections = built
+        highlighters = loadedHighlighters
         Journal.markReadToday(in: context)
         loaded = true
     }
+}
+
+private struct PassageSection: Identifiable {
+    let id: Int
+    let chapter: Int
+    let verses: [(Int, String)]
 }
 
 struct ReadingDetailView: View {

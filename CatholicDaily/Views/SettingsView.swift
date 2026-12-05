@@ -90,6 +90,9 @@ struct SettingsView: View {
             Link(destination: URL(string: "https://litcal.johnromanodorazio.com")!) {
                 LabeledContent("LitCal", value: strings.liturgicalCalendar)
             }
+            Link(destination: URL(string: "https://thedailymissal.com")!) {
+                LabeledContent("The Daily Missal", value: strings.readingsFallback)
+            }
             Link(destination: URL(string: "https://github.com/digitalhydra/Bible-DouayRheims")!) {
                 LabeledContent("Douay-Rheims", value: strings.publicDomain)
             }

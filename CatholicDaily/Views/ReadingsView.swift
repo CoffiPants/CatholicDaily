@@ -81,16 +81,25 @@ struct ReadingsView: View {
             Text(strings.readings)
                 .sectionLabel()
 
-            VStack(spacing: 0) {
-                let slots = ReadingSlot.slots(for: day)
-                ForEach(Array(slots.enumerated()), id: \.element.id) { index, slot in
-                    if index > 0 {
-                        Divider().padding(.leading, 46)
+            let slots = ReadingSlot.slots(for: day)
+            if slots.isEmpty {
+                Text(strings.noReadingsForDay)
+                    .font(.system(.body, design: .serif))
+                    .foregroundStyle(.secondary)
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(slots.enumerated()), id: \.element.id) { index, slot in
+                        if index > 0 {
+                            Divider().padding(.leading, 46)
+                        }
+                        readingRow(slot)
                     }
-                    readingRow(slot)
                 }
+                .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
-            .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
     }
 
