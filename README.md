@@ -2,6 +2,12 @@
 
 A small, native iOS 17+ SwiftUI app for daily Catholic reading. Offline Bible, cached liturgical calendar, reading streak, and verse highlights. No third-party packages.
 
+## Get the app
+
+[Releases](https://github.com/CoffiPants/CatholicDaily/releases) carry an unsigned IPA. iOS will not install it as it is: sign it first with your own Apple ID or certificate, using [Sideloadly](https://sideloadly.io), [AltStore](https://altstore.io), or [FlareStore](https://flarestore.vip). A free Apple ID signs for 7 days, a paid developer account for a year.
+
+Or build it yourself from source, as below.
+
 ## Run it
 
 ```sh
@@ -95,7 +101,11 @@ The script boots a simulator named `CatholicDaily` (override with `DEVICE_NAME`)
 ## Data notes
 
 - Douay-Rheims text: public domain, [digitalhydra/Bible-DouayRheims](https://github.com/digitalhydra/Bible-DouayRheims).
-- Polish and Ukrainian texts: [getbible.net](https://api.getbible.net).
+- Polish and Ukrainian texts: [getbible.net](https://api.getbible.net). The Polish Updated Gdańsk Bible is copyrighted by Fundacja Wrota Nadziei and licensed for free non-commercial distribution. The Ukrainian Ohienko text is public domain.
 - Psalm numbers follow the Vulgate, as in the Douay-Rheims. The reader maps modern lectionary references to Vulgate chapters.
 - The Ukrainian text includes Psalm 151, which the Catholic canon does not.
 - The Polish and Ukrainian editions cover the 66-book canon only.
+
+## License
+
+The source code is MIT licensed, see [LICENSE](LICENSE). The bundled scripture files keep their own terms, listed in [NOTICE.md](NOTICE.md).
