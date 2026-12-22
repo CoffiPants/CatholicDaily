@@ -15,6 +15,8 @@ SOURCES=(
   "CatholicDaily/Models/Books.swift"
   "CatholicDaily/Models/Scripture.swift"
   "CatholicDaily/Models/Store.swift"
+  "CatholicDaily/Services/StreakSchedule.swift"
+  "Shared/StreakActivityCopy.swift"
   "CatholicDaily/Services/Localization.swift"
   "CatholicDaily/Services/LiturgicalService.swift"
   "CatholicDaily/Services/DailyMissalService.swift"

@@ -8,6 +8,10 @@ struct CatholicDailyApp: App {
     @State private var router = AppRouter()
     @State private var todayModel = TodayModel()
 
+    init() {
+        StreakActivityController.registerBackgroundTasks()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -46,8 +50,10 @@ struct RootView: View {
     @Environment(AppRouter.self) private var router
     @Environment(TodayModel.self) private var todayModel
     @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var attached = false
+    @State private var meditationLogger = MeditationLogger()
 
     var body: some View {
         @Bindable var router = router
@@ -72,6 +78,23 @@ struct RootView: View {
             .tabItem { Label(languageStore.strings.readings, systemImage: "doc.text") }
         }
         .tint(.primary)
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            switch phase {
+            case .active:
+                meditationLogger.appDidBecomeActive()
+                StreakActivityController.shared.appDidBecomeActive(context: context, language: languageStore.language)
+            case .background:
+                meditationLogger.appDidResignActive()
+                StreakActivityController.shared.appDidEnterBackground(context: context, language: languageStore.language)
+            case .inactive:
+                break
+            @unknown default:
+                break
+            }
+        }
+        .onChange(of: languageStore.language) { _, language in
+            StreakActivityController.shared.languageDidChange(context: context, language: language)
+        }
         .task {
             if !attached {
                 todayModel.attach(context)

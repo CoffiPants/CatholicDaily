@@ -41,6 +41,8 @@ On first launch the app reads a bundled year of calendar data, then refreshes fr
 
 **Saved** opens from the bookmark button in the toolbar on either tab. It shows the reading streak and every highlight.
 
+Between 8pm and midnight, if today's reading has not been opened, a Live Activity on the Lock Screen and Dynamic Island shows the streak at risk and counts down to midnight. It clears as soon as a reading opens.
+
 **Settings** switches between English, Polish, and Ukrainian, sets the reader size, and lists the bundled scripture editions and data sources under About.
 
 ## Structure

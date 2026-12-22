@@ -26,12 +26,17 @@ targets:
           - "Resources/Scripture"
           - "Resources/Seed"
           - "Info.plist"
+          - "CatholicDaily.entitlements"
+      - path: Shared
       - path: CatholicDaily/Resources/Scripture
         type: folder
         buildPhase: resources
       - path: CatholicDaily/Resources/Seed
         type: folder
         buildPhase: resources
+    dependencies:
+      - target: CatholicDailyWidgets
+        embed: true
     info:
       path: CatholicDaily/Info.plist
       properties:
@@ -39,6 +44,14 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        NSHealthUpdateUsageDescription: Catholic Daily logs the time the app is open as a mindfulness session in Apple Health.
+        NSHealthShareUsageDescription: Catholic Daily needs permission to write mindfulness sessions to Apple Health.
+        NSSupportsLiveActivities: true
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.tomstoll.CatholicDaily.streakReminderStart
+          - com.tomstoll.CatholicDaily.streakReminderEnd
+        UIBackgroundModes:
+          - fetch
         UILaunchScreen:
           UIColorName: LaunchBackground
         UIApplicationSupportsIndirectInputEvents: true
@@ -58,6 +71,28 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         DEVELOPMENT_ASSET_PATHS: ""
+        CODE_SIGN_ENTITLEMENTS: CatholicDaily/CatholicDaily.entitlements
+
+  CatholicDailyWidgets:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: CatholicDailyWidgets
+      - path: Shared
+    info:
+      path: CatholicDailyWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Catholic Daily
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        NSSupportsLiveActivities: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tomstoll.CatholicDaily.Widgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
 
   CatholicDailyUITests:
     type: bundle.ui-testing
@@ -78,6 +113,7 @@ schemes:
     build:
       targets:
         CatholicDaily: all
+        CatholicDailyWidgets: all
         CatholicDailyUITests: [test]
     test:
       targets:

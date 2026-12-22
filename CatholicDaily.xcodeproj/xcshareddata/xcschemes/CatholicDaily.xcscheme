@@ -36,6 +36,20 @@
                ReferencedContainer = "container:CatholicDaily.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "136CBE7AABCB5BB88666117B"
+               BuildableName = "CatholicDailyWidgets.appex"
+               BlueprintName = "CatholicDailyWidgets"
+               ReferencedContainer = "container:CatholicDaily.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

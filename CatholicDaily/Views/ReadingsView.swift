@@ -23,7 +23,6 @@ struct ReadingsView: View {
                 if let day = model.entry {
                     readingsSection(day)
                     SeasonCard(day: day)
-                    footer(day)
                 } else {
                     ReadingsUnavailableView(isLoading: model.isLoadingFirstTime) {
                         Task { await model.load(force: true) }
@@ -148,19 +147,4 @@ struct ReadingsView: View {
         }
     }
 
-    private func footer(_ day: LiturgicalDay) -> some View {
-        HStack {
-            Text(updatedLabel(for: day, strings: strings, locale: languageStore.locale))
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-            Spacer()
-            Button {
-                Task { await model.load(force: true) }
-            } label: {
-                Label(strings.refresh, systemImage: "arrow.clockwise")
-                    .font(.caption2)
-            }
-            .foregroundStyle(.tertiary)
-        }
-    }
 }

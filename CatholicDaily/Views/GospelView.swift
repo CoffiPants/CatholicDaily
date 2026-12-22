@@ -23,7 +23,6 @@ struct GospelView: View {
                 if let day = model.entry {
                     gospelSection(day)
                     SeasonCard(day: day)
-                    footer(day)
                 } else {
                     ReadingsUnavailableView(isLoading: model.isLoadingFirstTime) {
                         Task { await model.load(force: true) }
@@ -137,45 +136,4 @@ struct GospelView: View {
         }
     }
 
-    private func footer(_ day: LiturgicalDay) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Divider()
-            Button {
-                router.showReadings()
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "doc.text")
-                    Text(strings.readings)
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.quaternary)
-                }
-                .font(.system(.body, design: .serif))
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            HStack {
-                Text(updatedLabel(for: day, strings: strings, locale: languageStore.locale))
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
-                Spacer()
-                Button {
-                    Task { await model.load(force: true) }
-                } label: {
-                    Label(strings.refresh, systemImage: "arrow.clockwise")
-                        .font(.caption2)
-                }
-                .foregroundStyle(.tertiary)
-            }
-        }
-        .padding(.top, 4)
-    }
-}
-
-func updatedLabel(for day: LiturgicalDay, strings: Strings, locale: Locale) -> String {
-    guard day.fetchedAt != .distantPast else { return strings.offlineBadge }
-    let relative = day.fetchedAt.formatted(.relative(presentation: .named).locale(locale))
-    return "\(strings.updated) \(relative)"
 }

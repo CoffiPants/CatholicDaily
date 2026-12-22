@@ -177,6 +177,10 @@ enum AppClock {
         pinned ?? Calendar.current.startOfDay(for: .now)
     }
 
+    static var isPinned: Bool {
+        pinned != nil
+    }
+
     static func isToday(_ date: Date) -> Bool {
         Calendar.current.isDate(date, inSameDayAs: today)
     }
@@ -196,7 +200,7 @@ extension Date {
 enum Streak {
     /// Consecutive days ending today (or yesterday, so a streak is not lost
     /// until the day is over).
-    static func current(from days: Set<String>, today: Date = .now) -> Int {
+    static func current(from days: Set<String>, today: Date = AppClock.today) -> Int {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = .current
         var cursor = today

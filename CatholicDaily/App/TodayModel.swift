@@ -132,5 +132,9 @@ enum Journal {
             context.insert(ReadingDay(dayKey: key))
             try? context.save()
         }
+        StreakActivityController.shared.markReadToday(
+            context: context,
+            language: LanguageStore.shared.language
+        )
     }
 }

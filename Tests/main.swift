@@ -141,6 +141,28 @@ equal(Streak.current(from: Set([date(2026, 11, 28).dayKey]), today: today), 0, "
 equal(Streak.longest(from: keys), 3, "longest run")
 equal(Streak.longest(from: [date(2026, 1, 1).dayKey, date(2026, 1, 3).dayKey, date(2026, 1, 4).dayKey]), 2, "longest run with a gap")
 
+// MARK: Evening streak reminder
+
+func time(_ day: Int, _ hour: Int, _ minute: Int) -> Date {
+    calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+}
+
+let reminderEvening = date(2026, 12, 1)
+equal(StreakSchedule.reminderStart(for: reminderEvening), time(1, 20, 0), "reminder starts at 20:00")
+equal(StreakSchedule.dayEnd(for: reminderEvening), date(2026, 12, 2), "reminder ends at midnight")
+check(!StreakSchedule.isReminderWindow(time(1, 19, 59)), "before 20:00 is outside the window")
+check(StreakSchedule.isReminderWindow(time(1, 20, 0)), "20:00 is inside the window")
+check(StreakSchedule.isReminderWindow(time(1, 23, 59)), "23:59 is inside the window")
+check(!StreakSchedule.isReminderWindow(time(2, 0, 0)), "midnight ends the window")
+equal(StreakSchedule.nextReminderStart(after: time(1, 15, 0)), time(1, 20, 0), "next reminder is this evening")
+equal(StreakSchedule.nextReminderStart(after: time(1, 21, 0)), time(2, 20, 0), "next reminder after 20:00 is tomorrow")
+
+equal(StreakActivityCopy.text(language: "en", streak: 3).title, "Streak at risk", "English reminder title")
+equal(StreakActivityCopy.text(language: "en", streak: 1).dayCount, "1 day", "English singular day count")
+equal(StreakActivityCopy.text(language: "en", streak: 0).dayCount, "", "zero streak has no day count")
+equal(StreakActivityCopy.text(language: "pl", streak: 3).title, "Seria zagrożona", "Polish reminder title")
+equal(StreakActivityCopy.text(language: "uk", streak: 3).title, "Серія під загрозою", "Ukrainian reminder title")
+
 // MARK: Localization
 
 let pl = Strings(language: .pl)

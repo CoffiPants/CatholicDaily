@@ -10,7 +10,7 @@ struct SavedView: View {
 
     private var strings: Strings { languageStore.strings }
 
-    private var streak: Int { Streak.current(from: Set(days.map(\.dayKey))) }
+    private var streak: Int { Streak.current(from: Set(days.map(\.dayKey)), today: AppClock.today) }
     private var best: Int { Streak.longest(from: Set(days.map(\.dayKey))) }
 
     var body: some View {
